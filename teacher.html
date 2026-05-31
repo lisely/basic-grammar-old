@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python默写练习 - 教师端</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        success: '#10B981',
+                        error: '#EF4444',
+                        warning: '#F59E0B'
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.3s ease-out',
+                        'shake': 'shake 0.4s ease-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif; }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 min-h-screen">
+    <!-- 内容保护：禁止复制粘贴 -->
+    <script>
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止复制！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止剪切！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止粘贴！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，右键菜单已禁用！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        }, { passive: false });
+    </script>
+    <div id="app" class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- 教师登录界面 -->
+        <div id="teacherLoginSection" class="animate-fadeIn min-h-[80vh] flex items-center justify-center">
+            <!-- 背景装饰 -->
+            <div class="fixed inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+            </div>
+            
+            <div class="relative bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-10 max-w-md w-full mx-4 border border-white/50">
+                <!-- 顶部图标 -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl mb-5 shadow-lg transform hover:scale-110 transition-transform duration-300">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent mb-2">教师端</h1>
+                    <p class="text-gray-500 font-medium">请登录以管理学生成绩</p>
+                </div>
+                
+                <!-- 表单 -->
+                <div class="space-y-5">
+                    <div class="relative">
+                        <label class="text-sm font-medium text-gray-600 ml-1 mb-1 block">教师账号</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </span>
+                            <input type="text" id="teacherAccount" placeholder="请输入教师账号" 
+                                class="w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-purple-500 focus:bg-white focus:outline-none transition-all duration-200"
+                                onblur="validateTeacherAccount()"
+                                onkeydown="if(event.key==='Enter')teacherLogin()">
+                        </div>
+                        <p id="teacherAccountError" class="text-red-500 text-sm mt-1 ml-1 hidden">此字段不能为空</p>
+                    </div>
+                    <div class="relative">
+                        <label class="text-sm font-medium text-gray-600 ml-1 mb-1 block">登录密码</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="teacherPassword" placeholder="请输入登录密码" 
+                                class="w-full pl-12 pr-14 py-3.5 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-purple-500 focus:bg-white focus:outline-none transition-all duration-200"
+                                onblur="validateTeacherPassword()"
+                                onkeydown="if(event.key==='Enter')teacherLogin()">
+                            <button type="button" onclick="toggleTeacherPassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-purple-500 transition-colors p-1">
+                                <svg id="teacherShowIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="teacherHideIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="teacherPasswordError" class="text-red-500 text-sm mt-1 ml-1 hidden"></p>
+                    </div>
+                </div>
+                
+                <!-- 登录按钮 -->
+                <button onclick="teacherLogin()" id="teacherLoginBtn"
+                    class="w-full mt-8 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl">
+                    教 师 登 录
+                </button>
+                
+                <!-- 底部提示 -->
+                <p class="text-center text-gray-400 text-sm mt-6">
+                    账号：老沐 &nbsp;|&nbsp; 密码：0317
+                </p>
+            </div>
+        </div>
+
+        <!-- 教师端主界面（登录后显示） -->
+        <div id="teacherMainSection" class="hidden">
+        <div class="bg-white rounded-2xl shadow-lg p-4 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <h1 class="text-xl font-bold text-gray-800">Python默写练习 - 教师端</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="refreshData()" class="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-xl transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        刷新数据
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计概览 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl shadow-lg p-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-800" id="totalStudents">0</div>
+                        <div class="text-sm text-gray-500">学生总数</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-800" id="totalSubmissions">0</div>
+                        <div class="text-sm text-gray-500">提交次数</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-800" id="avgScore">0%</div>
+                        <div class="text-sm text-gray-500">平均正确率</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-800" id="latestTime">-</div>
+                        <div class="text-sm text-gray-500">最新提交</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 筛选和搜索 -->
+        <div class="bg-white rounded-xl shadow-lg p-4 mb-6">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <input type="text" id="searchInput" placeholder="搜索姓名、学号或班级..." 
+                        class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors">
+                </div>
+                <select id="quizTypeFilter" class="px-4 py-2 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors">
+                    <option value="">全部类型</option>
+                    <option value="python语法默写">python语法默写</option>
+                    <option value="python语法默写-上">python语法默写-上</option>
+                    <option value="python语法默写-中">python语法默写-中</option>
+                    <option value="python语法默写-下">python语法默写-下</option>
+                    <option value="python单词默写">python单词默写</option>
+                    <option value="python turtle单词">python turtle单词</option>
+                    <option value="C++语法默写">C++语法默写</option>
+                    <option value="C++语法默写-上">C++语法默写-上</option>
+                    <option value="C++单词默写">C++单词默写</option>
+                    <option value="C++竞赛基础框架">C++竞赛基础框架</option>
+                </select>
+                <select id="classFilter" class="px-4 py-2 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors">
+                    <option value="">全部班级</option>
+                </select>
+                <button onclick="exportAllData()" class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    导出数据
+                </button>
+            </div>
+        </div>
+
+        <!-- 数据表格 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">姓名</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">学号</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">班级</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">默写类型</th>
+                            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-600">正确/总数</th>
+                            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-600">正确率</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-600">提交时间</th>
+                            <th class="px-4 py-3 text-center text-sm font-semibold text-gray-600">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTable" class="divide-y divide-gray-100">
+                        <!-- 数据将动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="hidden text-center py-12">
+                <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <p class="text-gray-500">暂无提交记录</p>
+                <p class="text-sm text-gray-400 mt-1">请提醒学生完成默写并提交成绩</p>
+            </div>
+        </div>
+
+        <!-- 分页 -->
+        <div class="flex justify-center items-center gap-2 mt-6" id="pagination">
+        </div>
+        </div>
+    </div>
+
+    <!-- 详情模态框 -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-800">答题详情</h2>
+                <button onclick="closeDetailModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto max-h-[calc(90vh-140px)]" id="detailContent">
+            </div>
+            <div class="p-4 border-t border-gray-100 flex justify-end gap-3">
+                <button onclick="exportDetailAsJson()" class="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    导出JSON
+                </button>
+                <button onclick="exportDetailAsImage()" class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-xl transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    导出图片
+                </button>
+                <button onclick="closeDetailModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl transition-all">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase配置 - 请替换为您自己的配置
+        const SUPABASE_URL = 'https://hzlndjnliogtmdboktzr.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_C7t4bK4ISD6ue73TCpfz1w_tdh2iFKu';
+        
+        // 备用：使用localStorage作为本地存储
+        let submissions = JSON.parse(localStorage.getItem('teacher_submissions') || '[]');
+        
+        let currentPage = 1;
+        let pageSize = 20;
+        let filteredData = [...submissions];
+
+        // 初始化
+        function init() {
+            loadData();
+            setupEventListeners();
+        }
+
+        // 教师登录函数
+        function teacherLogin() {
+            const accountInput = document.getElementById('teacherAccount');
+            const passwordInput = document.getElementById('teacherPassword');
+            const accountError = document.getElementById('teacherAccountError');
+            const passwordError = document.getElementById('teacherPasswordError');
+            const loginBtn = document.getElementById('teacherLoginBtn');
+            
+            const account = accountInput.value.trim();
+            const password = passwordInput.value;
+            
+            // 清空错误提示
+            accountError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            accountInput.classList.remove('border-red-500');
+            passwordInput.classList.remove('border-red-500');
+            
+            // 验证账号
+            if (!account) {
+                accountError.textContent = '此字段不能为空';
+                accountError.classList.remove('hidden');
+                accountInput.classList.add('border-red-500');
+                return;
+            }
+            
+            // 验证密码
+            if (!password) {
+                passwordError.textContent = '此字段不能为空';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+                return;
+            }
+            
+            // 显示加载状态
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+            loginBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            // 模拟网络延迟
+            setTimeout(() => {
+                // 验证账号
+                if (account !== '老沐') {
+                    accountError.textContent = '账号不存在或错误';
+                    accountError.classList.remove('hidden');
+                    accountInput.classList.add('border-red-500');
+                    
+                    // 恢复按钮
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '教师登录';
+                    loginBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    return;
+                }
+                
+                // 验证密码
+                if (password !== '0317') {
+                    passwordError.textContent = '密码错误，请重新输入';
+                    passwordError.classList.remove('hidden');
+                    passwordInput.classList.add('border-red-500');
+                    
+                    // 恢复按钮
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '教师登录';
+                    loginBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    return;
+                }
+                
+                // 登录成功，切换界面
+                document.getElementById('teacherLoginSection').classList.add('hidden');
+                document.getElementById('teacherMainSection').classList.remove('hidden');
+            }, 500);
+        }
+
+        // 切换教师端密码显示/隐藏
+        function toggleTeacherPassword() {
+            const passwordInput = document.getElementById('teacherPassword');
+            const showIcon = document.getElementById('teacherShowIcon');
+            const hideIcon = document.getElementById('teacherHideIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                showIcon.classList.add('hidden');
+                hideIcon.classList.remove('hidden');
+            } else {
+                passwordInput.type = 'password';
+                showIcon.classList.remove('hidden');
+                hideIcon.classList.add('hidden');
+            }
+        }
+
+        // 验证教师账号（失焦时）
+        function validateTeacherAccount() {
+            const accountInput = document.getElementById('teacherAccount');
+            const accountError = document.getElementById('teacherAccountError');
+            const account = accountInput.value.trim();
+            
+            if (!account) {
+                accountError.textContent = '此字段不能为空';
+                accountError.classList.remove('hidden');
+                accountInput.classList.add('border-red-500');
+            } else {
+                accountError.classList.add('hidden');
+                accountInput.classList.remove('border-red-500');
+            }
+        }
+
+        // 验证教师密码（失焦时）
+        function validateTeacherPassword() {
+            const passwordInput = document.getElementById('teacherPassword');
+            const passwordError = document.getElementById('teacherPasswordError');
+            const password = passwordInput.value;
+            
+            if (!password) {
+                passwordError.textContent = '此字段不能为空';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+            } else {
+                passwordError.classList.add('hidden');
+                passwordInput.classList.remove('border-red-500');
+            }
+        }
+
+        // 加载数据
+        async function loadData() {
+            // 尝试从Supabase加载（如果已配置）
+            if (SUPABASE_URL !== 'YOUR_SUPABASE_URL') {
+                try {
+                    const response = await fetch(`${SUPABASE_URL}/rest/v1/submissions?order=created_at.desc`, {
+                        headers: {
+                            'apikey': SUPABASE_KEY,
+                            'Authorization': `Bearer ${SUPABASE_KEY}`
+                        }
+                    });
+                    if (response.ok) {
+                        submissions = await response.json();
+                        localStorage.setItem('teacher_submissions', JSON.stringify(submissions));
+                    }
+                } catch (e) {
+                    console.log('Supabase未配置，使用本地数据');
+                }
+            }
+            
+            filteredData = [...submissions];
+            updateStats();
+            updateClassFilter();
+            renderTable();
+        }
+
+        // 刷新数据
+        async function refreshData() {
+            await loadData();
+            alert('数据已刷新！');
+        }
+
+        // 更新统计
+        function updateStats() {
+            const uniqueStudents = new Set(submissions.map(s => s.name + s.student_id)).size;
+            document.getElementById('totalStudents').textContent = uniqueStudents;
+            document.getElementById('totalSubmissions').textContent = submissions.length;
+            
+            if (submissions.length > 0) {
+                const avgAccuracy = submissions.reduce((sum, s) => sum + (s.accuracy || 0), 0) / submissions.length;
+                document.getElementById('avgScore').textContent = Math.round(avgAccuracy) + '%';
+                
+                const latest = submissions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
+                document.getElementById('latestTime').textContent = new Date(latest.created_at).toLocaleDateString('zh-CN');
+            }
+        }
+
+        // 更新班级筛选
+        function updateClassFilter() {
+            const classes = [...new Set(submissions.map(s => s.class_name).filter(Boolean))];
+            const select = document.getElementById('classFilter');
+            select.innerHTML = '<option value="">全部班级</option>' + 
+                classes.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+
+        // 设置事件监听
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterData);
+            document.getElementById('quizTypeFilter').addEventListener('change', filterData);
+            document.getElementById('classFilter').addEventListener('change', filterData);
+        }
+
+        // 筛选数据
+        function filterData() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const quizType = document.getElementById('quizTypeFilter').value;
+            const className = document.getElementById('classFilter').value;
+
+            filteredData = submissions.filter(s => {
+                const matchSearch = !search || 
+                    s.name.toLowerCase().includes(search) ||
+                    (s.student_id || '').toLowerCase().includes(search) ||
+                    (s.class_name || '').toLowerCase().includes(search);
+                const matchType = !quizType || s.quiz_type === quizType;
+                const matchClass = !className || s.class_name === className;
+                return matchSearch && matchType && matchClass;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        // 渲染表格
+        function renderTable() {
+            const tbody = document.getElementById('dataTable');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredData.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            
+            const start = (currentPage - 1) * pageSize;
+            const pageData = filteredData.slice(start, start + pageSize);
+
+            tbody.innerHTML = pageData.map(s => {
+                const accuracy = s.accuracy || 0;
+                const accuracyClass = accuracy >= 80 ? 'text-green-600' : accuracy >= 60 ? 'text-yellow-600' : 'text-red-600';
+                
+                // 统一处理类型名称
+                let quizTypeName = s.quiz_type || 'python语法默写';
+                if (quizTypeName === 'vocabulary') quizTypeName = 'python单词默写';
+                else if (quizTypeName === 'turtle') quizTypeName = 'python turtle单词';
+                else if (quizTypeName === 'basic') quizTypeName = 'python语法默写';
+                else if (quizTypeName === 'python_mid') quizTypeName = 'python语法默写-中';
+                else if (quizTypeName === 'python_bottom') quizTypeName = 'python语法默写-下';
+                else if (quizTypeName === 'python_top') quizTypeName = 'python语法默写-上';
+                else if (quizTypeName === 'cpp_basic') quizTypeName = 'C++语法默写';
+                else if (quizTypeName === 'cpp_top') quizTypeName = 'C++语法默写-上';
+                else if (quizTypeName === 'cpp_vocabulary') quizTypeName = 'C++单词默写';
+                else if (quizTypeName === 'cpp_competition') quizTypeName = 'C++竞赛基础框架';
+                
+                return `
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-4 py-3 font-medium text-gray-800">${s.name}</td>
+                        <td class="px-4 py-3 text-gray-600">${s.student_id || '-'}</td>
+                        <td class="px-4 py-3 text-gray-600">${s.class_name || '-'}</td>
+                        <td class="px-4 py-3"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">${quizTypeName}</span></td>
+                        <td class="px-4 py-3 text-center text-gray-600">${s.correct}/${s.total}</td>
+                        <td class="px-4 py-3 text-center font-semibold ${accuracyClass}">${accuracy}%</td>
+                        <td class="px-4 py-3 text-gray-500 text-sm">${new Date(s.created_at).toLocaleString('zh-CN')}</td>
+                        <td class="px-4 py-3 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <button onclick="viewDetail('${s.id}')" class="text-blue-500 hover:text-blue-700 text-sm font-medium">查看详情</button>
+                                <button onclick="deleteSubmission(event, '${s.id}')" class="text-red-500 hover:text-red-700 text-sm font-medium">删除</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            renderPagination();
+        }
+
+        // 渲染分页
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let html = `<button onclick="goToPage(${currentPage - 1})" class="px-3 py-1 rounded ${currentPage === 1 ? 'bg-gray-100 text-gray-400' : 'bg-blue-500 text-white'}" ${currentPage === 1 ? 'disabled' : ''}>上一页</button>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button onclick="goToPage(${i})" class="px-3 py-1 rounded ${i === currentPage ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'}">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<span class="px-2 text-gray-400">...</span>`;
+                }
+            }
+            
+            html += `<button onclick="goToPage(${currentPage + 1})" class="px-3 py-1 rounded ${currentPage === totalPages ? 'bg-gray-100 text-gray-400' : 'bg-blue-500 text-white'}" ${currentPage === totalPages ? 'disabled' : ''}>下一页</button>`;
+            
+            pagination.innerHTML = html;
+        }
+
+        // 跳转到指定页
+        function goToPage(page) {
+            const totalPages = Math.ceil(filteredData.length / pageSize);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderTable();
+            }
+        }
+
+        // 查看详情
+        function viewDetail(id) {
+            const submission = submissions.find(s => s.id === id);
+            if (!submission) return;
+
+            const accuracy = submission.accuracy || 0;
+            
+            // 统一处理类型名称
+            let quizTypeName = submission.quiz_type || 'python语法默写';
+            if (quizTypeName === 'vocabulary') quizTypeName = 'python单词默写';
+            else if (quizTypeName === 'turtle') quizTypeName = 'python turtle单词';
+            else if (quizTypeName === 'basic') quizTypeName = 'python语法默写';
+            else if (quizTypeName === 'python_mid') quizTypeName = 'python语法默写-中';
+            else if (quizTypeName === 'python_bottom') quizTypeName = 'python语法默写-下';
+            else if (quizTypeName === 'python_top') quizTypeName = 'python语法默写-上';
+            else if (quizTypeName === 'cpp_basic') quizTypeName = 'C++语法默写';
+            else if (quizTypeName === 'cpp_top') quizTypeName = 'C++语法默写-上';
+            else if (quizTypeName === 'cpp_vocabulary') quizTypeName = 'C++单词默写';
+            else if (quizTypeName === 'cpp_competition') quizTypeName = 'C++竞赛基础框架';
+
+            let html = `
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-6 text-white mb-6">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">${submission.name}</h3>
+                            <p class="opacity-90">学号: ${submission.student_id || '未填写'} | 班级: ${submission.class_name || '未填写'}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-4xl font-bold">${accuracy}%</div>
+                            <div class="opacity-90">正确率</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-gray-800">${submission.total}</div>
+                        <div class="text-sm text-gray-500">总题数</div>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-green-600">${submission.correct}</div>
+                        <div class="text-sm text-gray-500">正确数</div>
+                    </div>
+                    <div class="bg-red-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-red-600">${submission.total - submission.correct}</div>
+                        <div class="text-sm text-gray-500">错误数</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-4 text-center">
+                        <div class="text-lg font-bold text-blue-600">${quizTypeName}</div>
+                        <div class="text-sm text-gray-500">默写类型</div>
+                    </div>
+                </div>
+                
+                <h4 class="font-bold text-gray-800 mb-4">答题详情</h4>
+                <div class="space-y-3">
+            `;
+
+            const details = typeof submission.details === 'string' ? JSON.parse(submission.details) : (submission.details || []);
+            details.forEach(d => {
+                const bgColor = d.isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200';
+                const textColor = d.isCorrect ? 'text-green-700' : 'text-red-700';
+                
+                // 检查是否有子题目
+                if (d.hasSubQuestions && d.subQuestions) {
+                    html += `
+                        <div class="${bgColor} border rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-medium text-gray-800">${d.questionId}. ${d.question}</span>
+                                <span class="${textColor} font-bold">${d.isCorrect ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="space-y-2 mt-3">
+                    `;
+                    
+                    d.subQuestions.forEach((subD, idx) => {
+                        const subBgColor = subD.isCorrect ? 'bg-green-100' : 'bg-red-100';
+                        const subTextColor = subD.isCorrect ? 'text-green-700' : 'text-red-700';
+                        html += `
+                            <div class="${subBgColor} rounded p-2 text-sm">
+                                <div class="font-medium text-gray-700">${idx + 1}) ${subD.question}</div>
+                                <div class="text-gray-600">你的答案: ${subD.userAnswer || '(未作答)'} <span class="${subTextColor}">${subD.isCorrect ? '✓' : '✗'}</span></div>
+                                ${!subD.isCorrect ? `<div class="text-red-600">正确答案: ${subD.correctAnswer}</div>` : ''}
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // 普通题目
+                    html += `
+                        <div class="${bgColor} border rounded-lg p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-medium text-gray-800">${d.questionId}. ${d.question}</span>
+                                <span class="${textColor} font-bold">${d.isCorrect ? '✓' : '✗'}</span>
+                            </div>
+                            <div class="text-sm text-gray-600">你的答案: ${d.userAnswer}</div>
+                            ${!d.isCorrect ? `<div class="text-sm text-red-600 mt-1">正确答案: ${d.correctAnswer}</div>` : ''}
+                        </div>
+                    `;
+                }
+            });
+
+            html += '</div>';
+            
+            document.getElementById('detailContent').innerHTML = html;
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+            window.currentDetailId = id;
+            window.currentDetailData = submission;
+        }
+
+        // 关闭详情模态框
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('flex');
+        }
+
+        // 删除学生提交数据
+        async function deleteSubmission(event, id) {
+            // 首先验证删除密码
+            const password = prompt('请输入删除密码：');
+            if (password === null) {
+                return; // 用户取消
+            }
+            if (password !== '030317') {
+                alert('密码错误！删除操作已取消。');
+                return;
+            }
+
+            // 确认删除对话框
+            if (!confirm('确定要删除此学生的上传数据吗？此操作不可撤销')) {
+                return;
+            }
+
+            if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+                alert('教师端暂未配置云端数据库，无法执行删除操作。');
+                return;
+            }
+
+            // 显示加载状态
+            const deleteBtn = event.target;
+            const originalText = deleteBtn.textContent;
+            deleteBtn.textContent = '删除中...';
+            deleteBtn.disabled = true;
+            deleteBtn.classList.add('opacity-50');
+
+            try {
+                // 记录删除日志
+                console.log('删除操作日志:', {
+                    action: 'delete_submission',
+                    submissionId: id,
+                    operator: '教师',
+                    timestamp: new Date().toISOString()
+                });
+
+                const deleteUrl = `${SUPABASE_URL}/rest/v1/submissions?id=eq.${id}`;
+                console.log('发送删除请求:', deleteUrl);
+                
+                const response = await fetch(deleteUrl, {
+                    method: 'DELETE',
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Prefer': 'return=minimal'
+                    }
+                });
+
+                console.log('删除响应状态:', response.status);
+                console.log('删除响应ok:', response.ok);
+
+                if (response.ok) {
+                    // 从本地数据中移除
+                    submissions = submissions.filter(s => s.id !== id);
+                    filteredData = filteredData.filter(s => s.id !== id);
+                    
+                    // 更新localStorage
+                    localStorage.setItem('teacher_submissions', JSON.stringify(submissions));
+                    
+                    // 重新渲染表格
+                    renderTable();
+                    
+                    // 更新统计数据
+                    updateStats();
+                    
+                    alert('删除成功！');
+                } else {
+                    const errorText = await response.text();
+                    console.error('删除失败:', response.status, errorText);
+                    throw new Error('删除失败: ' + response.status + ' - ' + errorText);
+                }
+            } catch (error) {
+                console.error('删除操作出错:', error);
+                alert('删除失败，请重试。错误信息: ' + error.message);
+            } finally {
+                // 恢复按钮状态
+                deleteBtn.textContent = originalText;
+                deleteBtn.disabled = false;
+                deleteBtn.classList.remove('opacity-50');
+            }
+        }
+
+        // 导出详情为图片
+        async function exportDetailAsImage() {
+            const content = document.getElementById('detailContent');
+            
+            try {
+                const originalOverflow = content.style.overflow;
+                const originalMaxHeight = content.style.maxHeight;
+                content.style.overflow = 'visible';
+                content.style.maxHeight = 'none';
+                
+                const canvas = await html2canvas(content, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    allowTaint: true,
+                    scrollY: 0,
+                    width: content.offsetWidth,
+                    height: content.scrollHeight,
+                    windowWidth: content.scrollWidth,
+                    windowHeight: content.scrollHeight
+                });
+                
+                content.style.overflow = originalOverflow;
+                content.style.maxHeight = originalMaxHeight;
+                
+                const link = document.createElement('a');
+                link.download = `答题详情_${window.currentDetailId}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (e) {
+                alert('导出失败: ' + e.message);
+            }
+        }
+
+        // 导出详情为JSON
+        function exportDetailAsJson() {
+            const detailData = window.currentDetailData;
+            if (!detailData) {
+                alert('没有可导出的数据');
+                return;
+            }
+
+            try {
+                const jsonStr = JSON.stringify(detailData, null, 2);
+                const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `答题详情_${window.currentDetailId}_${new Date().toISOString().slice(0,10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                alert('导出失败: ' + e.message);
+            }
+        }
+
+        // 导出全部数据
+        function exportAllData() {
+            if (filteredData.length === 0) {
+                alert('没有可导出的数据');
+                return;
+            }
+
+            let content = 'Python默写练习 - 学生成绩汇总\n';
+            content += '═══════════════════════════════════════\n\n';
+            
+            content += '【汇总统计】\n';
+            content += '─────────────────────────────────────\n';
+            content += `学生总数: ${new Set(filteredData.map(s => s.name + s.studentId)).size}\n`;
+            content += `提交次数: ${filteredData.length}\n`;
+            content += `平均正确率: ${Math.round(filteredData.reduce((s, d) => s + d.accuracy, 0) / filteredData.length)}%\n\n`;
+            
+            content += '【详细记录】\n';
+            content += '─────────────────────────────────────\n';
+            
+            filteredData.forEach((s, i) => {
+                // 统一处理类型名称
+                let quizTypeName = s.quiz_type || 'python语法默写';
+                if (quizTypeName === 'vocabulary') quizTypeName = 'python单词默写';
+                else if (quizTypeName === 'turtle') quizTypeName = 'python turtle单词';
+                else if (quizTypeName === 'basic') quizTypeName = 'python语法默写';
+                else if (quizTypeName === 'python_mid') quizTypeName = 'python语法默写-中';
+                else if (quizTypeName === 'python_bottom') quizTypeName = 'python语法默写-下';
+                else if (quizTypeName === 'python_top') quizTypeName = 'python语法默写-上';
+                else if (quizTypeName === 'cpp_basic') quizTypeName = 'C++语法默写';
+                else if (quizTypeName === 'cpp_top') quizTypeName = 'C++语法默写-上';
+                else if (quizTypeName === 'cpp_vocabulary') quizTypeName = 'C++单词默写';
+                else if (quizTypeName === 'cpp_competition') quizTypeName = 'C++竞赛基础框架';
+                
+                content += `${i + 1}. ${s.name} | 学号: ${s.student_id || '-'} | 班级: ${s.class_name || '-'}\n`;
+                content += `   类型: ${quizTypeName} | 成绩: ${s.correct}/${s.total} (${s.accuracy}%)\n`;
+                content += `   时间: ${new Date(s.created_at).toLocaleString('zh-CN')}\n\n`;
+            });
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Python默写成绩汇总_${new Date().toISOString().slice(0,10)}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDetailModal();
+            }
+        });
+
+        // 初始化
+        init();
+    </script>
+</body>
+</html>

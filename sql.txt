@@ -1,0 +1,35 @@
+-- 创建成绩提交表
+CREATE TABLE IF NOT EXISTS submissions (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  student_id TEXT,
+  class_name TEXT,
+  quiz_type TEXT DEFAULT 'basic',
+  total INTEGER NOT NULL,
+  correct INTEGER NOT NULL,
+  accuracy INTEGER NOT NULL,
+  details JSONB,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 允许所有人读取和写入
+ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
+
+-- 创建读取策略
+DROP POLICY IF EXISTS "Allow public select" ON submissions;
+CREATE POLICY "Allow public select" ON submissions FOR SELECT USING (true);
+
+-- 创建插入策略
+DROP POLICY IF EXISTS "Allow public insert" ON submissions;
+CREATE POLICY "Allow public insert" ON submissions FOR INSERT WITH CHECK (true);
+
+-- 创建删除策略
+DROP POLICY IF EXISTS "Allow public delete" ON submissions;
+CREATE POLICY "Allow public delete" ON submissions FOR DELETE USING (true);
+
+-- 创建更新策略
+DROP POLICY IF EXISTS "Allow public update" ON submissions;
+CREATE POLICY "Allow public update" ON submissions FOR UPDATE USING (true);
+
+-- 验证表是否创建成功
+SELECT * FROM submissions LIMIT 0;

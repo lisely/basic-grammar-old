@@ -1,0 +1,3492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python基础语法默写练习</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        success: '#10B981',
+                        error: '#EF4444',
+                        warning: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        .animate-pulse-once {
+            animation: pulse 0.3s ease-in-out;
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover {
+            transform: translateY(-2px);
+        }
+        .option-btn:active {
+            transform: translateY(0);
+        }
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        .correct-answer {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            border-color: #10B981;
+        }
+        .wrong-answer {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border-color: #EF4444;
+        }
+        .nav-dot {
+            transition: all 0.2s ease;
+        }
+        .nav-dot:hover {
+            transform: scale(1.3);
+        }
+        
+        /* 移动端专用样式 */
+        @media (max-width: 768px) {
+            .mobile-optimized {
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mobile-btn {
+                min-height: 48px;
+                min-width: 44px;
+            }
+            .mobile-card {
+                min-height: 80px;
+            }
+            .mobile-input {
+                font-size: 16px !important;
+            }
+            .hide-on-mobile {
+                display: none !important;
+            }
+            .mobile-full-width {
+                width: 100% !important;
+            }
+            .mobile-p-2 {
+                padding: 0.5rem !important;
+            }
+            .mobile-mb-2 {
+                margin-bottom: 0.5rem !important;
+            }
+            .mobile-text-sm {
+                font-size: 0.875rem !important;
+            }
+            .mobile-gap-2 {
+                gap: 0.5rem !important;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .desktop-optimized {
+                cursor: pointer;
+            }
+            .desktop-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+        
+        .code-editor-wrapper {
+            min-height: 150px;
+            position: relative;
+        }
+        .code-editor-wrapper.main-editor {
+            min-height: 150px;
+        }
+        .code-editor-wrapper.sub-editor {
+            min-height: 60px;
+            position: relative;
+        }
+        .code-editor-wrapper.sub-editor pre,
+        .code-editor-wrapper.sub-editor input {
+            margin: 0;
+            padding: 10px 12px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            box-sizing: border-box;
+        }
+        .code-editor-wrapper.sub-editor pre {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 40px;
+            z-index: 1;
+            pointer-events: none;
+            background: white;
+            color: transparent;
+        }
+        .code-editor-wrapper.sub-editor input {
+            position: relative;
+            width: 100%;
+            min-height: 40px;
+            z-index: 10;
+            background: transparent;
+            color: transparent;
+            caret-color: #333;
+            border: none;
+            resize: none;
+        }
+        .code-editor-wrapper.sub-editor input:focus {
+            outline: none;
+            border: none;
+        }
+        .code-editor-wrapper.main-editor textarea,
+        .code-editor-wrapper.main-editor pre {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 12px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            box-sizing: border-box;
+            overflow: auto;
+        }
+        .code-editor-wrapper.main-editor textarea {
+            min-height: 150px;
+            z-index: 10;
+            background: transparent;
+            color: transparent;
+            caret-color: #333;
+            border: none;
+            resize: none;
+        }
+        .code-editor-wrapper.main-editor textarea:focus {
+            outline: none;
+            border: none;
+        }
+        .code-editor-wrapper.main-editor pre {
+            z-index: 1;
+            pointer-events: none;
+            background: white;
+            color: transparent;
+        }
+        .code-highlight code {
+            display: block;
+            color: #24292e;
+        }
+        .hljs {
+            background: transparent !important;
+            padding: 0 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 内容保护：禁止复制粘贴 -->
+    <script>
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止复制！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止剪切！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('paste', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，禁止粘贴！');
+            return false;
+        }, { passive: false });
+        
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('该页面内容受保护，右键菜单已禁用！');
+            return false;
+        }, { passive: false });
+        
+        // 防止选中文字（可选）
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        }, { passive: false });
+    </script>
+    <!-- 设备检测和响应式监听 -->
+    <script>
+        // 设备类型检测
+        function getDeviceType() {
+            const width = window.innerWidth;
+            if (width <= 768) {
+                return 'mobile';
+            } else if (width <= 1024) {
+                return 'tablet';
+            } else {
+                return 'desktop';
+            }
+        }
+        
+        // 响应式监听
+        function setupResponsiveListener() {
+            let currentDevice = getDeviceType();
+            
+            window.addEventListener('resize', function() {
+                const newDevice = getDeviceType();
+                if (newDevice !== currentDevice) {
+                    currentDevice = newDevice;
+                    handleDeviceChange(newDevice);
+                }
+            });
+            
+            // 初始应用
+            handleDeviceChange(currentDevice);
+        }
+        
+        // 设备变化处理
+        function handleDeviceChange(deviceType) {
+            document.body.setAttribute('data-device', deviceType);
+            
+            // 调整抖音悬浮块位置
+            const douyinBlock = document.getElementById('douyinBlock');
+            if (douyinBlock && !douyinBlock.classList.contains('hidden')) {
+                let offset;
+                if (deviceType === 'mobile') {
+                    offset = '160px';
+                } else if (deviceType === 'tablet') {
+                    offset = '260px';
+                } else {
+                    offset = '400px';
+                }
+                douyinBlock.style.transform = 'translateY(calc(100vh - ' + offset + '))';
+            }
+            
+            // 触发自定义事件供其他脚本使用
+            window.dispatchEvent(new CustomEvent('deviceChange', { detail: { device: deviceType } }));
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            setupResponsiveListener();
+        });
+    </script>
+    <!-- 左侧抖音账号悬浮块 - 从上往下移动一次 -->
+    <div id="douyinBlock" class="fixed left-0 top-0 w-[120px] sm:w-[200px] md:w-[300px] h-[120px] sm:h-[200px] md:h-[300px] z-50 cursor-pointer hidden mobile-optimized">
+        <img src="imge/抖音账号老沐.png" alt="抖音账号" class="w-full h-full object-contain rounded-lg shadow-lg">
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const douyinBlock = document.getElementById('douyinBlock');
+            douyinBlock.classList.remove('hidden', 'opacity-0');
+            douyinBlock.style.transition = 'transform 6s ease-out';
+            
+            // 使用设备类型设置偏移量
+            let offset;
+            const deviceType = getDeviceType();
+            if (deviceType === 'mobile') {
+                offset = '160px';
+            } else if (deviceType === 'tablet') {
+                offset = '260px';
+            } else {
+                offset = '400px';
+            }
+            douyinBlock.style.transform = 'translateY(calc(100vh - ' + offset + '))';
+        });
+    </script>
+    
+    <!-- 自定义确认弹窗 -->
+    <div id="customConfirmModal" class="fixed inset-0 z-[9999] hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-sm w-full mx-4">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">关闭确认</h3>
+                <p id="customConfirmMessage" class="text-gray-600 mb-6">关闭页面后内容将全部消失，是否确认关闭？</p>
+                <div class="flex gap-4">
+                    <button id="customConfirmNo" class="flex-1 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors">
+                        否
+                    </button>
+                    <button id="customConfirmYes" class="flex-1 px-6 py-3 bg-red-500 text-white rounded-xl font-medium hover:bg-red-600 transition-colors">
+                        是
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="app" class="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-4xl">
+        <!-- 学生登录界面 -->
+        <div id="studentLoginSection" class="animate-fadeIn min-h-[80vh] flex items-center justify-center">
+            
+            <div class="relative bg-transparent rounded-3xl shadow-2xl p-6 sm:p-10 max-w-md w-full mx-4">
+                <!-- 顶部图标 -->
+                <div class="text-center mb-6 sm:mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24 rounded-2xl mb-4 sm:mb-5 shadow-lg transform hover:scale-110 transition-transform duration-300 overflow-hidden">
+                        <img src="imge/小时候的照片头像.jpg" alt="头像" class="w-full h-full object-cover">
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">老沐代码空间</h1>
+                    <p class="font-medium text-sm sm:text-base" style="color: #000000;">欢迎回来，请登录您的账号</p>
+                </div>
+                
+                <!-- 表单 -->
+                <div class="space-y-4 sm:space-y-5">
+                    <div class="relative">
+                        <label class="text-sm font-medium ml-1 mb-1 block" style="color: #000000;">姓名</label>
+                        <div class="relative">
+                            <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </span>
+                            <input type="text" id="studentName" placeholder="请输入姓名" 
+                                class="w-full pl-10 sm:pl-12 pr-4 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-blue-500 focus:bg-white focus:outline-none transition-all duration-200 text-base sm:text-base"
+                                onblur="validateStudentName()"
+                                onkeydown="if(event.key==='Enter')studentLogin()">
+                        </div>
+                        <p id="studentNameError" class="text-red-500 text-sm mt-1 ml-1 hidden">此字段不能为空</p>
+                    </div>
+                    <div class="relative">
+                        <label class="text-sm font-medium ml-1 mb-1 block" style="color: #000000;">密码</label>
+                        <div class="relative">
+                            <span class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </span>
+                            <input type="password" id="studentPassword" placeholder="请输入密码" 
+                                class="w-full pl-10 sm:pl-12 pr-12 sm:pr-14 py-3 bg-gray-50 border-2 border-gray-100 rounded-xl focus:border-blue-500 focus:bg-white focus:outline-none transition-all duration-200 text-base"
+                                onblur="validateStudentPassword()"
+                                onkeydown="if(event.key==='Enter')studentLogin()">
+                            <button type="button" onclick="toggleStudentPassword()" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-500 transition-colors p-1">
+                                <svg id="studentShowIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="studentHideIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="studentPasswordError" class="text-red-500 text-sm mt-1 ml-1 hidden"></p>
+                    </div>
+                </div>
+                
+                <!-- 登录按钮 -->
+                <button onclick="studentLogin()" id="studentLoginBtn"
+                    class="w-full mt-6 sm:mt-8 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 sm:py-4 px-6 rounded-xl transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl text-base sm:text-base mobile-btn mobile-optimized">
+                    登 录
+                </button>
+            </div>
+        </div>
+
+        <!-- 用户名输入界面（隐藏，由登录后进入） -->
+        <div id="nameInputSection" class="hidden animate-fadeIn">
+        </div>
+
+        <!-- 选择界面 -->
+        <div id="selectionSection" class="hidden animate-fadeIn min-h-screen flex items-center justify-center py-6 sm:py-12">
+            <div class="bg-transparent rounded-2xl shadow-xl p-4 sm:p-8 lg:p-12 max-w-6xl w-full mx-2 sm:mx-4">
+                <div class="text-center mb-6 sm:mb-8 lg:mb-10">
+                    <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 bg-blue-100 rounded-full mb-4 sm:mb-6">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-800 mb-2 sm:mb-3">请选择你要学习的卡片</h1>
+                    <p class="text-gray-800 text-sm sm:text-lg mb-4 sm:mb-6">老沐："加油！你是最棒的。"</p>
+                    <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-4 sm:mb-8">
+                        <button onclick="filterCards('all')" id="filterAll" class="filter-btn px-3 sm:px-6 py-1.5 sm:py-2 rounded-full font-semibold transition-all bg-gray-800 text-white text-xs sm:text-sm mobile-btn mobile-optimized">全部</button>
+                        <button onclick="filterCards('scratch')" id="filterScratch" class="filter-btn px-3 sm:px-6 py-1.5 sm:py-2 rounded-full font-semibold transition-all bg-pink-200 text-pink-700 hover:bg-pink-300 text-xs sm:text-sm mobile-btn mobile-optimized">Scratch</button>
+                        <button onclick="filterCards('python')" id="filterPython" class="filter-btn px-3 sm:px-6 py-1.5 sm:py-2 rounded-full font-semibold transition-all bg-blue-200 text-blue-700 hover:bg-blue-300 text-xs sm:text-sm mobile-btn mobile-optimized">python</button>
+                        <button onclick="filterCards('cpp')" id="filterCpp" class="filter-btn px-3 sm:px-6 py-1.5 sm:py-2 rounded-full font-semibold transition-all bg-purple-200 text-purple-700 hover:bg-purple-300 text-xs sm:text-sm mobile-btn mobile-optimized">C++</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                    <div onclick="selectQuizType('scratch')" data-lang="scratch"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-pink-50 to-pink-100 border-2 border-pink-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-pink-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-pink-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-pink-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">Scratch代码块学习</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">学习Scratch编程基础和代码块使用</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('basic')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-blue-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-blue-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-blue-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">python语法默写-总</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖Python基本语法、运算符、条件判断、循环等核心基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('python_top')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-violet-50 to-violet-100 border-2 border-violet-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-violet-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-violet-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-violet-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">python语法默写-上</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖Python基本语法、数据类型、输入输出等基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('python_mid')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-cyan-50 to-cyan-100 border-2 border-cyan-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-cyan-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-cyan-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-cyan-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">python语法默写-中</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖Python逻辑运算符、表达式、if判断等核心基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('python_bottom')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-indigo-50 to-indigo-100 border-2 border-indigo-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-indigo-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-indigo-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-indigo-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">python语法默写-下</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖Python if多支判断、for/while循环等核心基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('vocabulary')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-green-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-green-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-green-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">python单词默写</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">默写Python关键字、函数名、方法名等语法相关词汇</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('turtle')" data-lang="python"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-teal-50 to-teal-100 border-2 border-teal-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-teal-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-teal-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-teal-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">Python turtle单词</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">默写Python turtle库常用函数和命令</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('cpp_basic')" data-lang="cpp"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-purple-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-purple-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-purple-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">C++语法默写</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖C++基本语法、运算符、条件判断、循环等核心基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('cpp_top')" data-lang="cpp"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-cyan-50 to-blue-100 border-2 border-cyan-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-cyan-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-cyan-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-cyan-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">C++语法默写-上</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">涵盖C++输出流、输入流、运算符、常量、数据类型等基础知识</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('cpp_vocabulary')" data-lang="cpp"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-orange-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-orange-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-orange-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">C++单词默写</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">默写C++关键字、函数名、方法名等语法相关词汇</p>
+                        </div>
+                    </div>
+                    <div onclick="selectQuizType('cpp_competition')" data-lang="cpp"
+                        class="filter-card cursor-pointer group bg-gradient-to-br from-red-50 to-red-100 border-2 border-red-200 rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-red-500 hover:shadow-xl transition-all transform hover:scale-105 mobile-card mobile-optimized desktop-optimized">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 bg-red-500 rounded-full flex items-center justify-center mb-3 sm:mb-4 lg:mb-5 group-hover:bg-red-600 transition-colors">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-base sm:text-lg lg:text-xl font-bold text-gray-800 mb-1 sm:mb-2">C++竞赛基础框架</h3>
+                            <p class="text-gray-600 text-xs sm:text-sm">C++竞赛编程必备的基础代码框架结构</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="confirmBackToLogin()" 
+                    class="mt-6 sm:mt-8 w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all text-sm sm:text-base">
+                    返回登录页面
+                </button>
+            </div>
+        </div>
+
+        <!-- 答题界面 -->
+        <div id="quizSection" class="hidden">
+            <!-- 顶部导航栏 -->
+            <div class="bg-white rounded-2xl shadow-lg p-3 sm:p-4 mb-4 sm:mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4">
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col">
+                                <span id="userNameDisplay" class="font-semibold text-gray-800 text-sm sm:text-base"></span>
+                                <span id="userInfoDisplay" class="text-xs text-gray-500 hidden sm:block"></span>
+                            </div>
+                        </div>
+                        <div class="h-6 sm:h-8 w-px bg-gray-200 hidden sm:block"></div>
+                        <div class="text-xs sm:text-sm text-gray-500">
+                            题目 <span id="currentQuestionNum" class="font-bold text-blue-600">1</span> / <span id="totalQuestions">37</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="bg-gray-100 rounded-full px-2 sm:px-4 py-1 sm:py-2">
+                            <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+                                <span class="text-green-600 font-medium"><span id="correctCount">0</span> 正确</span>
+                                <span class="text-gray-300 hidden sm:inline">|</span>
+                                <span class="text-red-500 font-medium"><span id="wrongCount">0</span> 错误</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 进度条 -->
+                <div class="mt-3 sm:mt-4 bg-gray-100 rounded-full h-1.5 sm:h-2 overflow-hidden">
+                    <div id="progressBar" class="progress-bar bg-gradient-to-r from-blue-400 to-blue-600 h-full rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- 主内容区 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <!-- 题目导航 -->
+                <div class="bg-gray-50 px-3 sm:px-6 py-2 sm:py-3 border-b border-gray-100">
+                    <div class="flex items-center justify-between mb-1 sm:mb-2">
+                        <span class="text-xs sm:text-sm font-medium text-gray-500">题目导航</span>
+                        <span class="text-xs text-gray-400 hidden sm:block">点击可跳转</span>
+                    </div>
+                    <div id="questionNav" class="flex flex-wrap gap-1 justify-center"></div>
+                </div>
+
+                <!-- 题目内容 -->
+                <div class="p-4 sm:p-6 md:p-8">
+                    <div id="questionContainer" class="animate-fadeIn">
+                        <!-- 题目标题 -->
+                        <div class="flex items-start gap-2 sm:gap-3 mb-4 sm:mb-6">
+                            <div id="questionBadge" class="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 bg-blue-100 rounded-lg sm:rounded-xl flex items-center justify-center">
+                                <span id="questionBadgeNum" class="font-bold text-blue-600 text-sm sm:text-base">1</span>
+                            </div>
+                            <h2 id="questionText" class="text-base sm:text-xl md:text-2xl font-semibold text-gray-800 leading-relaxed"></h2>
+                        </div>
+
+                        <!-- 子题目容器 -->
+                        <div id="subQuestionsContainer" class="hidden mb-4 sm:mb-6 space-y-3 sm:space-y-4"></div>
+
+                        <!-- 答案输入区域 -->
+                        <div id="answerSection" class="mt-4 sm:mt-8">
+                            <label class="block text-sm font-medium text-gray-600 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                    请在此输入Python代码
+                                </span>
+                            </label>
+                            <div class="code-editor-container relative border-2 border-gray-200 rounded-xl overflow-hidden focus-within:border-blue-500 transition-colors">
+                                <div class="code-editor-header bg-gray-100 px-3 py-2 flex items-center justify-between border-b border-gray-200">
+                                    <span class="text-xs text-gray-500">Python</span>
+                                    <span class="text-xs text-gray-400">支持语法高亮</span>
+                                </div>
+                                <div class="code-editor-wrapper main-editor">
+                                    <pre class="code-highlight"><code id="userAnswerHighlight" class="language-python"></code></pre>
+                                    <textarea id="userAnswer" rows="6" placeholder="请输入Python代码..."></textarea>
+                                </div>
+                            </div>
+                            <input type="hidden" id="userAnswerValue" name="userAnswerValue">
+                        </div>
+
+                        <!-- 操作按钮（独立于答题框） -->
+                        <div id="actionButtons" class="flex flex-wrap gap-2 sm:gap-3 mt-4 sm:mt-6">
+                            <button onclick="testAnswer()" id="checkBtn"
+                                class="flex-1 sm:flex-none bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-8 rounded-xl transition-all transform hover:scale-105 active:scale-95 option-btn text-sm sm:text-base mobile-btn mobile-optimized">
+                                <span class="flex items-center justify-center gap-1 sm:gap-2">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">测试答案</span><span class="sm:hidden">测试</span>
+                                </span>
+                            </button>
+                            <button onclick="submitAnswer()" id="submitBtn"
+                                class="flex-1 sm:flex-none bg-green-500 hover:bg-green-600 text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl transition-all transform hover:scale-105 active:scale-95 option-btn text-sm sm:text-base mobile-btn mobile-optimized">
+                                <span class="flex items-center justify-center gap-1 sm:gap-2">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">提交答案</span><span class="sm:hidden">提交</span>
+                                </span>
+                            </button>
+                            <button onclick="showAnswer()" id="showAnswerBtn"
+                                class="flex-1 sm:flex-none bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl transition-all transform hover:scale-105 active:scale-95 option-btn text-sm sm:text-base mobile-btn mobile-optimized">
+                                <span class="flex items-center justify-center gap-1 sm:gap-2">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span class="hidden sm:inline">提示</span><span class="sm:hidden">提示</span>
+                                </span>
+                            </button>
+                            <button onclick="clearAnswer()" id="clearBtn"
+                                class="flex-1 sm:flex-none bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-xl transition-all transform hover:scale-105 active:scale-95 option-btn text-sm sm:text-base mobile-btn mobile-optimized">
+                                <span class="flex items-center justify-center gap-1 sm:gap-2">
+                                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                    </svg>
+                                    清除
+                                </span>
+                            </button>
+                            <button onclick="resetQuiz()" id="resetBtn"
+                                class="flex-1 sm:flex-none bg-amber-100 hover:bg-amber-200 text-amber-700 font-semibold py-3 px-6 rounded-xl transition-all transform hover:scale-105 active:scale-95 option-btn">
+                                <span class="flex items-center justify-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                    </svg>
+                                    恢复初始状态
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- 提示信息（独立于答题框） -->
+                        <div id="hintSection" class="mt-4 hidden">
+                            <p id="hintText" class="text-sm text-amber-600 flex items-start gap-2 bg-amber-50 p-3 rounded-lg">
+                                <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </p>
+                        </div>
+
+                        <!-- 反馈信息（独立于答题框） -->
+                        <div id="feedbackSection" class="mt-4 hidden">
+                            <div id="feedbackContent" class="p-4 rounded-xl border-2">
+                                <div class="flex items-start gap-3">
+                                    <div id="feedbackIcon" class="flex-shrink-0 mt-0.5"></div>
+                                    <div class="flex-1">
+                                        <p id="feedbackTitle" class="font-semibold mb-1"></p>
+                                        <div id="feedbackDetail" class="text-sm"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部控制区 -->
+                <div class="bg-gray-50 px-6 py-4 border-t border-gray-100">
+                    <!-- 电脑端布局：一行三个按钮 -->
+                    <div class="hidden sm:flex items-center justify-between gap-4">
+                        <button onclick="prevQuestion()" id="prevBtn"
+                            class="flex items-center justify-center gap-2 bg-white border-2 border-gray-200 hover:border-blue-500 hover:bg-blue-50 text-gray-700 font-medium py-2 px-6 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                            上一题
+                        </button>
+                        <button onclick="backToSelection()" id="backToSelectionBtn"
+                            class="flex items-center justify-center gap-2 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-700 font-medium py-2 px-4 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            返回选择默写页面
+                        </button>
+                        <button onclick="nextQuestion()" id="nextBtn"
+                            class="flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-6 rounded-xl transition-all">
+                            下一题
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <!-- 手机端布局：上一题和下一题在一行，返回选择在下一行 -->
+                    <div class="flex sm:hidden flex-col gap-4">
+                        <div class="flex items-center justify-between gap-4">
+                            <button onclick="prevQuestion()" id="prevBtn"
+                                class="flex-1 flex items-center justify-center gap-2 bg-white border-2 border-gray-200 hover:border-blue-500 hover:bg-blue-50 text-gray-700 font-medium py-2 px-4 rounded-xl transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                                上一题
+                            </button>
+                            <button onclick="nextQuestion()" id="nextBtn"
+                                class="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-xl transition-all">
+                                下一题
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <button onclick="backToSelection()" id="backToSelectionBtn"
+                            class="w-full flex items-center justify-center gap-2 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-700 font-medium py-2 px-4 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            返回选择默写页面
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果界面 -->
+        <div id="resultSection" class="hidden animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <!-- 结果头部 -->
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-8 text-white text-center">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-white/20 rounded-full mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h2 id="resultTitle" class="text-3xl font-bold mb-2">练习完成！</h2>
+                    <p id="resultSubtitle" class="text-blue-100">恭喜您完成了所有Python基础语法默写题目</p>
+                </div>
+
+                <!-- 得分统计 -->
+                <div class="p-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-blue-50 rounded-xl p-4 text-center">
+                            <div id="finalScore" class="text-4xl font-bold text-blue-600">0</div>
+                            <div class="text-sm text-gray-600 mt-1">得分</div>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <div id="finalCorrect" class="text-4xl font-bold text-green-600">0</div>
+                            <div class="text-sm text-gray-600 mt-1">正确</div>
+                        </div>
+                        <div class="bg-red-50 rounded-xl p-4 text-center">
+                            <div id="finalWrong" class="text-4xl font-bold text-red-500">0</div>
+                            <div class="text-sm text-gray-600 mt-1">错误</div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4 text-center">
+                            <div id="finalAccuracy" class="text-4xl font-bold text-gray-700">0%</div>
+                            <div class="text-sm text-gray-600 mt-1">正确率</div>
+                        </div>
+                    </div>
+
+                    <!-- 学习建议 -->
+                    <div id="adviceSection" class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-6 border border-gray-200">
+                        <h3 class="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            学习建议
+                        </h3>
+                        <p id="adviceText" class="text-gray-600 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 答题详情 -->
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-gray-800 mb-4">答题详情</h3>
+                        <div id="resultDetails" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        <button onclick="reviewAnswers()" 
+                            class="flex-1 flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            重新练习
+                        </button>
+                        <button onclick="exportResults()" 
+                            class="flex-1 flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            导出TXT
+                        </button>
+                        <button onclick="exportResultsAsImage()" 
+                            class="flex-1 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            导出图片
+                        </button>
+                        <button onclick="submitToCloud()" id="submitToCloudBtn"
+                            class="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-semibold py-3 px-4 rounded-xl transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            提交成绩
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Python基础语法默写题目数据 - 37道题目
+        // 题目数据格式：
+        // { id: 序号, question: "问题", answer: "正确答案", answer_cn: "中文答案(可选)", answers: ["备选答案1", "备选答案2"] }
+        // 支持子题目格式：
+        // { id: 序号, question: "主题目", subQuestions: [{ question: "小题目1", answer: "小答案1" }, { question: "小题目2", answer: "小答案2" }] }
+        const questions = [
+            { id: 1, question: "输出函数的基本格式", answer: "print(\"放输出的内容\")", answers: ["print(\"放输出的内容\")", "print(\"内容\")", "print()"] },
+            { id: 2, question: "赋值符号", answer: "=", answers: "=" },
+            { id: 3, question: "必须要使用赋值符号有哪两个", answer: "变量 输入函数", answer_cn: "变量 输入函数" },
+            { id: 4, question: "变量的基本格式", answer: "变量名 = 要存储并使用的内容", answer_cn: "变量名 = 内容" },
+            { id: 5, question: "变量名由哪几个组成，由哪几个开头", answer: "字母 数字 下划线_", answer_cn: "字母 数字 下划线", 
+              subQuestions: [
+                { question: "组成", answer: "字母 数字 下划线_", answer_cn: "字母 数字 下划线_" },
+                { question: "谁开头", answer: "字母 下划线_", answer_cn: "字母 下划线_" }
+              ] },
+            { id: 6, question: "四大数据类型（写中文）", answer: "字符串 整数 小数 布尔类型 正确 错误", answer_cn: "字符串 整数 小数 布尔类型" },
+            { id: 7, question: "输入函数的基本格式", answer: "变量名 = input(\"提示词\")", answer_cn: "变量名 = input(\"提示词\")" },
+            { id: 8, question: "输入函数输入的内容都是什么数据类型", answer: "字符串", answer_cn: "字符串" },
+            { id: 9, question: "拼接符", answer: "+", answer_cn: "+" },
+            { id: 10, question: "拼接符给谁用的", answer: "字符串", answer_cn: "字符串" },
+            { id: 11, question: "查询数据类型", answer: "type(\"放查询的内容\")", answer_cn: "type(\"内容\")" },
+            { id: 12, question: "算术运算符", answer: "+ - * / // % **", answer_cn: "+ - * / // % **" },
+            { id: 13, question: "算术运算符的优先级", answer: "最高：** 第二：% // * / 第三：- +", answer_cn: "** 然后 % // * / 然后 - +",
+              subQuestions: [
+                { question: "最高：", answer: "**", answer_cn: "**" },
+                { question: "第二：", answer: "// % * /", answer_cn: "// % * /" },
+                { question: "第三：", answer: "+ -", answer_cn: "+ -" }
+              ] },
+            { id: 14, question: "算术运算符的 / 是什么", answer: "小数除法", answer_cn: "小数除法" },
+            { id: 15, question: "比较运算符", answer: "> < >= <= == !=", answer_cn: "> < >= <= == !=" },
+            { id: 16, question: "使用比较运算符返回的结果都是", answer: "布尔值", answer_cn: "布尔值" },
+            { id: 17, question: "逻辑运算符", answer: "and or not", answer_cn: "and or not" },
+            { id: 18, question: "逻辑运算符中哪个运算符输出的结果一定是布尔值", answer: "not", answer_cn: "not" },
+            { id: 19, question: "逻辑运算符中哪个运算符输出的结果一定根据里面的参数决定的", answer: "and or", answer_cn: "and or" },
+            { id: 20, question: "哪几个一定是 False", answer: "0 0.0 \"\"(空的字符串)", answer_cn: "0 0.0 空字符串" },
+            { id: 21, question: "逻辑运算符中和的两个注意事项", answer: "先找第一个错的，找到了就输出这个错的参数；都是对的，就输出最后一个", answer_cn: "先找错的后找对的" },
+            { id: 22, question: "逻辑运算符中或的两个注意事项", answer: "先找第一个对的，找到了就输出这个对的参数；都是错的，就输出最后一个", answer_cn: "先找对的后找错的" },
+            { id: 23, question: "表达式整体分为两种，是哪两种", answer: "主表达式 复合表达式", answer_cn: "主表达式 复合表达式" },
+            { id: 24, question: "逻辑运算符的优先级", answer: "第一：not 第二：and 第三：or", answer_cn: "not and or",
+              subQuestions: [
+                { question: "第一：", answer: "not", answer_cn: "not" },
+                { question: "第二：", answer: "and", answer_cn: "and" },
+                { question: "第三：", answer: "or", answer_cn: "or" }
+              ] },
+            { id: 25, question: "三大运算符是哪三个", answer: "算术运算符 比较运算符 逻辑运算符", answer_cn: "算术运算符 比较运算符 逻辑运算符" },
+            { id: 26, question: "三大运算符组合成的表达式是哪种表达式", answer: "复合表达式", answer_cn: "复合表达式" },
+            { id: 27, question: "三大运算符的优先级", answer: "第一：算术运算符 第二：比较运算符 第三：逻辑运算符", answer_cn: "算术 然后比较 然后逻辑",
+              subQuestions: [
+                { question: "第一：", answer: "算术运算符", answer_cn: "算术运算符" },
+                { question: "第二：", answer: "比较运算符", answer_cn: "比较运算符" },
+                { question: "第三：", answer: "逻辑运算符", answer_cn: "逻辑运算符" }
+              ] },
+            { id: 28, question: "if单支判断", answer: "if 表达式:\n    条件满足才执行", answer_cn: "if 表达式:\n    代码" },
+            { id: 29, question: "if双支判断", answer: "if 表达式:\n    条件满足才执行\nelse:\n    条件不满足才执行", answer_cn: "if 表达式: 代码 else: 代码" },
+            { id: 30, question: "if多支判断", answer: "if 表达式1:\n    条件1满足才执行\nelif 表达式2:\n    条件2满足才执行\nelif 表达式3:\n    条件3满足才执行\nelse:\n    所有条件都不满足才执行", answer_cn: "if 表达式1: 代码 elif 表达式2: 代码 else: 代码" },
+            { id: 31, question: "for循环的基础写法", answer: "for 变量名 in range(循环的次数):\n    需要循环的代码", answer_cn: "for 变量 in range(次数): 代码" },
+            { id: 32, question: "range函数具体的参数", answer: "range(开头(包含),结尾(不包含),间隔)", answer_cn: "range(开始,结束,步长)" },
+            { id: 33, question: "while循环的基础写法", answer: "while 表达式:\n    需要循环的代码\n    跳出while循环的代码", answer_cn: "while 表达式: 代码" },
+            { id: 34, question: "for循环与while循环的区别", answer: "循环次数明确用：for循环 循环次数不明确用：while循环", answer_cn: "for次数明确 while次数不明确",
+              subQuestions: [
+                { question: "循环次数明确用：", answer: "for", answer_cn: "for" },
+                { question: "循环次数不明确用：", answer: "while", answer_cn: "while" }
+              ] },
+            { id: 35, question: "for循环和while循环中谁可以完成所有循环", answer: "while循环", answer_cn: "while循环" },
+            { id: 36, question: "既让有一个循环可以完成所有循环那为什么还需要另外一个循环", answer: "for循环循环次数明确不会出现死循环", answer_cn: "for不会出现死循环" },
+            { id: 37, question: "四大循环控制语句(只写中文)", answer: "结束 继续 跳过 否则", answer_cn: "结束 继续 跳过 否则" }
+        ];
+
+        // Python语法单词默写题目数据 - 预留接口供用户添加题目
+        // 题目数据格式：{ id: 序号, question: "问题", answer: "正确答案", answer_cn: "中文答案(可选)", answers: ["备选答案1", "备选答案2"] }
+        const vocabQuestions = [
+            { id: 1, question: "输出", answer: "print", answer_cn: "print" },
+            { id: 2, question: "输入", answer: "input", answer_cn: "input" },
+            { id: 3, question: "字符串", answer: "str", answer_cn: "str" },
+            { id: 4, question: "整数", answer: "int", answer_cn: "int" },
+            { id: 5, question: "浮点数(小数)", answer: "float", answer_cn: "float" },
+            { id: 6, question: "布尔类型", answer: "bool", answer_cn: "bool" },
+            { id: 7, question: "正确", answer: "True", answer_cn: "True" },
+            { id: 8, question: "错误", answer: "False", answer_cn: "False" },
+            { id: 9, question: "类型", answer: "type", answer_cn: "type" },
+            { id: 10, question: "和(与)", answer: "and", answer_cn: "and" },
+            { id: 11, question: "或", answer: "or", answer_cn: "or" },
+            { id: 12, question: "非(取反)", answer: "not", answer_cn: "not" },
+            { id: 13, question: "如果", answer: "if", answer_cn: "if" },
+            { id: 14, question: "否则", answer: "else", answer_cn: "else" },
+            { id: 15, question: "否则如果", answer: "elif", answer_cn: "elif" },
+            { id: 16, question: "循环的两个关键单词(答案之间用空格隔开)", answer: "for while", answer_cn: "for while" },
+            { id: 17, question: "范围", answer: "range", answer_cn: "range" },
+            { id: 18, question: "打破、结束", answer: "break", answer_cn: "break" },
+            { id: 19, question: "继续", answer: "continue", answer_cn: "continue" },
+            { id: 20, question: "跳过", answer: "pass", answer_cn: "pass" }
+        ];
+
+        // C++基础语法默写题目数据
+        const cppBasicQuestions = [
+            { id: 1, question: "C++输出语句", answer: "cout <<", answer_cn: "cout <<" },
+            { id: 2, question: "C++输入语句", answer: "cin >>", answer_cn: "cin >>" },
+            { id: 3, question: "C++命名空间", answer: "using namespace std;", answer_cn: "命名空间" },
+            { id: 4, question: "C++主函数", answer: "int main()", answer_cn: "主函数" },
+            { id: 5, question: "C++字符串", answer: "string", answer_cn: "字符串" },
+            { id: 6, question: "C++整型", answer: "int", answer_cn: "整数" },
+            { id: 7, question: "C++浮点型", answer: "double", answer_cn: "小数" },
+            { id: 8, question: "C++字符型", answer: "char", answer_cn: "字符" },
+            { id: 9, question: "C++布尔型", answer: "bool", answer_cn: "布尔" },
+            { id: 10, question: "C++注释", answer: "// 或 /* */", answer_cn: "注释" },
+            { id: 11, question: "C++头文件include", answer: "#include <iostream>", answer_cn: "头文件" },
+            { id: 12, question: "C++函数定义", answer: "返回类型 函数名(参数)", answer_cn: "函数" },
+            { id: 13, question: "C++类定义", answer: "class 类名 {}", answer_cn: "类" },
+            { id: 14, question: "C++构造函数", answer: "类名()", answer_cn: "构造" },
+            { id: 15, question: "C++析构函数", answer: "~类名()", answer_cn: "析构" },
+            { id: 16, question: "C++if语句", answer: "if(条件){}", answer_cn: "如果" },
+            { id: 17, question: "C++for循环", answer: "for(初始化;条件;更新){}", answer_cn: "循环" },
+            { id: 18, question: "C++while循环", answer: "while(条件){}", answer_cn: "当...时" },
+            { id: 19, question: "C++do-while循环", answer: "do{}while(条件);", answer_cn: "做...当" },
+            { id: 20, question: "C++switch语句", answer: "switch(变量){case 值:break;}", answer_cn: "开关" },
+            { id: 21, question: "C++访问权限", answer: "public private protected", answer_cn: "权限" },
+            { id: 22, question: "C++继承", answer: "class 子类: public 父类", answer_cn: "继承" },
+            { id: 23, question: "C++指针", answer: "类型 *变量名", answer_cn: "指针" },
+            { id: 24, question: "C++引用", answer: "类型 &变量名", answer_cn: "引用" },
+            { id: 25, question: "C++数组", answer: "类型 数组名[大小]", answer_cn: "数组" },
+            { id: 26, question: "C++向量", answer: "vector<类型>", answer_cn: "向量" },
+            { id: 27, question: "C++cin需要头文件", answer: "#include <iostream>", answer_cn: "输入" },
+            { id: 28, question: "C++cout需要头文件", answer: "#include <iostream>", answer_cn: "输出" },
+            { id: 29, question: "C++endl作用", answer: "换行", answer_cn: "换行" },
+            { id: 30, question: "C++返回语句", answer: "return", answer_cn: "返回" },
+            { id: 31, question: "C++终止循环", answer: "break", answer_cn: "跳出" },
+            { id: 32, question: "C++跳过本次循环", answer: "continue", answer_cn: "继续" },
+            { id: 33, question: "C++命名空间使用", answer: "std::", answer_cn: "标准" },
+            { id: 34, question: "C++空类型", answer: "void", answer_cn: "空" },
+            { id: 35, question: "C++常量化", answer: "const", answer_cn: "常量" },
+            { id: 36, question: "C++静态", answer: "static", answer_cn: "静态" },
+            { id: 37, question: "C++友元", answer: "friend", answer_cn: "友元" }
+        ];
+
+        // C++竞赛基础框架题目数据
+        const cppCompetitionQuestions = [
+            {
+                id: 1,
+                question: "请写出C++竞赛基础框架",
+                answer: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main(){\n    return 0;\n}",
+                answer_cn: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main(){\n    return 0;\n}",
+                hint: "#include <bits/stdc++.h>\nusing namespace std;\n\nint main(){\n    return 0;\n}"
+            }
+        ];
+
+        // C++语法默写-上题目数据
+        const cppTopQuestions = [
+            { id: 1, question: "C++输出流", answer: "cout", answer_cn: "cout" },
+            { id: 2, question: "C++输入流", answer: "cin", answer_cn: "cin" },
+            { id: 3, question: "C++流插入运算符（又称输出运算符）", answer: "<<", answer_cn: "<<" },
+            { id: 4, question: "C++流提取运算符（又称输入运算符）", answer: ">>", answer_cn: ">>" },
+            { id: 5, question: "语句终止符", answer: ";", answer_cn: ";" },
+            { id: 6, question: "用于换行并自动刷新缓冲区", answer: "endl", answer_cn: "endl" },
+            { id: 7, question: "用于换行但不自动刷新缓冲区", answer: "\\n", answer_cn: "\\n" },
+            { id: 8, question: "常量", answer: "const", answer_cn: "const" },
+            { id: 9, question: "常量的命名规则", answer: "大写字母 下划线_", answer_cn: "大写字母 下划线_" },
+            { id: 10, question: "整数类型中的整型与超长整型（多个答案之间用空格隔开）", answer: "int longlong", answer_cn: "int longlong" },
+            { id: 11, question: "浮点数类型中的单精度实型与多精度实型（多个答案之间用空格隔开）", answer: "float double", answer_cn: "float double" },
+            { id: 12, question: "布尔类型", answer: "bool", answer_cn: "bool" },
+            { id: 13, question: "布尔值（多个答案之间用空格隔开）", answer: "true false", answer_cn: "true false" },
+            { id: 14, question: "字符型", answer: "char", answer_cn: "char" },
+            { id: 15, question: "算术运算符（多个答案之间用空格隔开）", answer: "+ - * / %", answer_cn: "+ - * / %" },
+            { id: 16, question: "复合赋值运算符（多个答案之间用空格隔开）", answer: "+= -= *= /= %=", answer_cn: "+= -= *= /= %=" },
+            { id: 17, question: "比较运算符（多个答案之间用空格隔开）", answer: "> < >= <= == !=", answer_cn: "> < >= <= ==" },
+            { id: 18, question: "逻辑运算符（多个答案之间用空格隔开）", answer: "&& || !", answer_cn: "&& || !" }
+        ];
+
+        // Python语法默写-上题目数据(第1-20题)
+        const questionsTop = [
+            { id: 1, question: "输出函数的基本格式", answer: "print(\"放输出的内容\")", answers: ["print(\"放输出的内容\")", "print(\"内容\")", "print()"] },
+            { id: 2, question: "赋值符号", answer: "=", answers: "=" },
+            { id: 3, question: "必须要使用赋值符号有哪两个", answer: "变量 输入函数", answer_cn: "变量 输入函数" },
+            { id: 4, question: "变量的基本格式", answer: "变量名 = 要存储并使用的内容", answer_cn: "变量名 = 内容" },
+            { id: 5, question: "变量名由哪几个组成，由哪几个开头", answer: "字母 数字 下划线_", answer_cn: "字母 数字 下划线",
+              subQuestions: [
+                { question: "组成", answer: "字母 数字 下划线_", answer_cn: "字母 数字 下划线_" },
+                { question: "谁开头", answer: "字母 下划线_", answer_cn: "字母 下划线_" }
+              ] },
+            { id: 6, question: "四大数据类型（写中文）", answer: "字符串 整数 小数 布尔类型 正确 错误", answer_cn: "字符串 整数 小数 布尔类型" },
+            { id: 7, question: "输入函数的基本格式", answer: "变量名 = input(\"提示词\")", answer_cn: "变量名 = input(\"提示词\")" },
+            { id: 8, question: "输入函数输入的内容都是什么数据类型", answer: "字符串", answer_cn: "字符串" },
+            { id: 9, question: "拼接符", answer: "+", answer_cn: "+" },
+            { id: 10, question: "拼接符给谁用的", answer: "字符串", answer_cn: "字符串" },
+            { id: 11, question: "查询数据类型", answer: "type(\"放查询的内容\")", answer_cn: "type(\"内容\")" },
+            { id: 12, question: "算术运算符", answer: "+ - * / // % **", answer_cn: "+ - * / // % **" },
+            { id: 13, question: "算术运算符的优先级", answer: "最高：** 第二：% // * / 第三：- +", answer_cn: "** 然后 % // * / 然后 - +",
+              subQuestions: [
+                { question: "最高：", answer: "**", answer_cn: "**" },
+                { question: "第二：", answer: "// % * /", answer_cn: "// % * /" },
+                { question: "第三：", answer: "+ -", answer_cn: "+ -" }
+              ] },
+            { id: 14, question: "算术运算符的 / 是什么", answer: "小数除法", answer_cn: "小数除法" },
+            { id: 15, question: "比较运算符", answer: "> < >= <= == !=", answer_cn: "> < >= <= == !=" },
+            { id: 16, question: "使用比较运算符返回的结果都是", answer: "布尔值", answer_cn: "布尔值" },
+            { id: 17, question: "逻辑运算符", answer: "and or not", answer_cn: "and or not" },
+            { id: 18, question: "逻辑运算符中哪个运算符输出的结果一定是布尔值", answer: "not", answer_cn: "not" },
+            { id: 19, question: "逻辑运算符中哪个运算符输出的结果一定根据里面的参数决定的", answer: "and or", answer_cn: "and or" },
+            { id: 20, question: "哪几个一定是 False", answer: "0 0.0 \"\"(空的字符串)", answer_cn: "0 0.0 空字符串" }
+        ];
+
+        // Python语法默写-中题目数据(第21-29题)
+        const questionsMid = [
+            { id: 21, question: "逻辑运算符中和的两个注意事项", answer: "先找第一个错的，找到了就输出这个错的参数；都是对的，就输出最后一个", answer_cn: "先找错的后找对的" },
+            { id: 22, question: "逻辑运算符中或的两个注意事项", answer: "先找第一个对的，找到了就输出这个对的参数；都是错的，就输出最后一个", answer_cn: "先找对的后找错的" },
+            { id: 23, question: "表达式整体分为两种，是哪两种", answer: "主表达式 复合表达式", answer_cn: "主表达式 复合表达式" },
+            { id: 24, question: "逻辑运算符的优先级", answer: "第一：not 第二：and 第三：or", answer_cn: "not and or",
+              subQuestions: [
+                { question: "第一：", answer: "not", answer_cn: "not" },
+                { question: "第二：", answer: "and", answer_cn: "and" },
+                { question: "第三：", answer: "or", answer_cn: "or" }
+              ] },
+            { id: 25, question: "三大运算符是哪三个", answer: "算术运算符 比较运算符 逻辑运算符", answer_cn: "算术运算符 比较运算符 逻辑运算符" },
+            { id: 26, question: "三大运算符组合成的表达式是哪种表达式", answer: "复合表达式", answer_cn: "复合表达式" },
+            { id: 27, question: "三大运算符的优先级", answer: "第一：算术运算符 第二：比较运算符 第三：逻辑运算符", answer_cn: "算术 然后比较 然后逻辑",
+              subQuestions: [
+                { question: "第一：", answer: "算术运算符", answer_cn: "算术运算符" },
+                { question: "第二：", answer: "比较运算符", answer_cn: "比较运算符" },
+                { question: "第三：", answer: "逻辑运算符", answer_cn: "逻辑运算符" }
+              ] },
+            { id: 28, question: "if单支判断", answer: "if 表达式:\n    条件满足才执行", answer_cn: "if 表达式:\n    代码" },
+            { id: 29, question: "if双支判断", answer: "if 表达式:\n    条件满足才执行\nelse:\n    条件不满足才执行", answer_cn: "if 表达式: 代码 else: 代码" }
+        ];
+
+        // Python语法默写-下题目数据(第30-37题)
+        const questionsBottom = [
+            { id: 30, question: "if多支判断", answer: "if 表达式1:\n    条件1满足才执行\nelif 表达式2:\n    条件2满足才执行\nelif 表达式3:\n    条件3满足才执行\nelse:\n    所有条件都不满足才执行", answer_cn: "if 表达式1: 代码 elif 表达式2: 代码 else: 代码" },
+            { id: 31, question: "for循环的基础写法", answer: "for 变量名 in range(循环的次数):\n    需要循环的代码", answer_cn: "for 变量 in range(次数): 代码" },
+            { id: 32, question: "range函数具体的参数", answer: "range(开头(包含),结尾(不包含),间隔)", answer_cn: "range(开始,结束,步长)" },
+            { id: 33, question: "while循环的基础写法", answer: "while 表达式:\n    需要循环的代码\n    跳出while循环的代码", answer_cn: "while 表达式: 代码" },
+            { id: 34, question: "for循环与while循环的区别", answer: "循环次数明确用：for循环 循环次数不明确用：while循环", answer_cn: "for次数明确 while次数不明确",
+              subQuestions: [
+                { question: "循环次数明确用：", answer: "for", answer_cn: "for" },
+                { question: "循环次数不明确用：", answer: "while", answer_cn: "while" }
+              ] },
+            { id: 35, question: "for循环和while循环中谁可以完成所有循环", answer: "while循环", answer_cn: "while循环" },
+            { id: 36, question: "既让有一个循环可以完成所有循环那为什么还需要另外一个循环", answer: "for循环循环次数明确不会出现死循环", answer_cn: "for不会出现死循环" },
+            { id: 37, question: "四大循环控制语句(只写中文)", answer: "结束 继续 跳过 否则", answer_cn: "结束 继续 跳过 否则" }
+        ];
+
+        // C++语法单词默写题目数据
+        const cppVocabQuestions = [
+            { id: 1, question: "cout的作用", answer: "输出到控制台", answer_cn: "输出" },
+            { id: 2, question: "cin的作用", answer: "从控制台获取输入", answer_cn: "输入" },
+            { id: 3, question: "endl的作用", answer: "换行", answer_cn: "换行" },
+            { id: 4, question: "namespace的作用", answer: "命名空间，避免命名冲突", answer_cn: "命名空间" },
+            { id: 5, question: "using的作用", answer: "声明使用命名空间", answer_cn: "使用" },
+            { id: 6, question: "class的作用", answer: "定义类", answer_cn: "类" },
+            { id: 7, question: "public的作用", answer: "公有访问权限", answer_cn: "公有" },
+            { id: 8, question: "private的作用", answer: "私有访问权限", answer_cn: "私有" },
+            { id: 9, question: "protected的作用", answer: "保护访问权限", answer_cn: "保护" },
+            { id: 10, question: "virtual的作用", answer: "虚函数", answer_cn: "虚" },
+            { id: 11, question: "override的作用", answer: "重写基类函数", answer_cn: "重写" },
+            { id: 12, question: "new的作用", answer: "动态分配内存", answer_cn: "新建" },
+            { id: 13, question: "delete的作用", answer: "释放动态内存", answer_cn: "删除" },
+            { id: 14, question: "this的作用", answer: "指向当前对象", answer_cn: "this指针" },
+            { id: 15, question: "const的作用", answer: "定义常量", answer_cn: "常量" },
+            { id: 16, question: "static的作用", answer: "静态成员", answer_cn: "静态" },
+            { id: 17, question: "friend的作用", answer: "友元声明", answer_cn: "友元" },
+            { id: 18, question: "template的作用", answer: "模板", answer_cn: "模板" },
+            { id: 19, question: "typename的作用", answer: "类型名", answer_cn: "类型" },
+            { id: 20, question: "namespace的作用", answer: "定义命名空间", answer_cn: "命名空间" },
+            { id: 21, question: "try的作用", answer: "异常处理try块", answer_cn: "尝试" },
+            { id: 22, question: "catch的作用", answer: "捕获异常", answer_cn: "捕获" },
+            { id: 23, question: "throw的作用", answer: "抛出异常", answer_cn: "抛出" },
+            { id: 24, question: "struct的作用", answer: "定义结构体", answer_cn: "结构体" },
+            { id: 25, question: "enum的作用", answer: "定义枚举", answer_cn: "枚举" },
+            { id: 26, question: "sizeof的作用", answer: "获取大小", answer_cn: "大小" },
+            { id: 27, question: "typedef的作用", answer: "类型定义别名", answer_cn: "别名" },
+            { id: 28, question: "auto的作用", answer: "自动类型推导", answer_cn: "自动" },
+            { id: 29, question: "nullptr的作用", answer: "空指针", answer_cn: "空指针" },
+            { id: 30, question: "constexpr的作用", answer: "常量表达式", answer_cn: "常量" },
+            { id: 31, question: "explicit的作用", answer: "防止隐式转换", answer_cn: "显式" },
+            { id: 32, question: "mutable的作用", answer: "可修改成员", answer_cn: "可变" },
+            { id: 33, question: "inline的作用", answer: "内联函数", answer_cn: "内联" },
+            { id: 34, question: "operator的作用", answer: "重载运算符", answer_cn: "运算符" },
+            { id: 35, question: "try的作用", answer: "定义异常捕获块", answer_cn: "尝试" },
+            { id: 36, question: "catch的作用", answer: "捕获特定异常", answer_cn: "捕获" },
+            { id: 37, question: "noexcept的作用", answer: "声明不抛异常", answer_cn: "不抛异常" }
+        ];
+
+        // Python turtle库单词默写题目数据
+        const turtleQuestions = [
+            { id: 1, question: "import", answer: "导入", answer_cn: "导入" },
+            { id: 2, question: "turtle", answer: "海龟", answer_cn: "海龟" },
+            { id: 3, question: "as", answer: "作为", answer_cn: "作为" },
+            { id: 4, question: "done", answer: "完成", answer_cn: "完成" },
+            { id: 5, question: "size", answer: "大小", answer_cn: "大小" },
+            { id: 6, question: "set", answer: "设置", answer_cn: "设置" },
+            { id: 7, question: "up", answer: "在什么上面", answer_cn: "在什么上面" },
+            { id: 8, question: "screensize", answer: "画布大小", answer_cn: "画布大小" },
+            { id: 9, question: "setup", answer: "窗口设置", answer_cn: "窗口设置" },
+            { id: 10, question: "bgcolor", answer: "背景颜色", answer_cn: "背景颜色" },
+            { id: 11, question: "shape", answer: "形状", answer_cn: "形状" },
+            { id: 12, question: "setheading", answer: "设置朝向", answer_cn: "设置朝向" },
+            { id: 13, question: "forward", answer: "前进", answer_cn: "前进" },
+            { id: 14, question: "backward", answer: "后退", answer_cn: "后退" },
+            { id: 15, question: "left", answer: "左转", answer_cn: "左转" },
+            { id: 16, question: "right", answer: "右转", answer_cn: "右转" },
+            { id: 17, question: "goto", answer: "移到", answer_cn: "移到" },
+            { id: 18, question: "penup", answer: "抬笔", answer_cn: "抬笔" },
+            { id: 19, question: "pendown", answer: "落笔", answer_cn: "落笔" },
+            { id: 20, question: "hideturtle", answer: "画笔隐藏", answer_cn: "画笔隐藏" },
+            { id: 21, question: "showturtle", answer: "画笔显示", answer_cn: "画笔显示" },
+            { id: 22, question: "pensize", answer: "笔的粗细", answer_cn: "笔的粗细" },
+            { id: 23, question: "width", answer: "笔的粗细", answer_cn: "笔的粗细" },
+            { id: 24, question: "speed", answer: "速度", answer_cn: "速度" },
+            { id: 25, question: "color", answer: "颜色", answer_cn: "颜色" },
+            { id: 26, question: "pencolor", answer: "画笔颜色", answer_cn: "画笔颜色" },
+            { id: 27, question: "fillcolor", answer: "设置填充颜色", answer_cn: "设置填充颜色" },
+            { id: 28, question: "begin_fill", answer: "开始填充", answer_cn: "开始填充" },
+            { id: 29, question: "end_fill", answer: "结束填充", answer_cn: "结束填充" },
+            { id: 30, question: "dot", answer: "点", answer_cn: "点" },
+            { id: 31, question: "circle", answer: "圆", answer_cn: "圆" },
+            { id: 32, question: "extent", answer: "范围", answer_cn: "范围" },
+            { id: 33, question: "steps", answer: "步数", answer_cn: "步数" },
+            { id: 34, question: "home", answer: "家", answer_cn: "家" },
+            { id: 35, question: "reset", answer: "还原", answer_cn: "还原" },
+            { id: 36, question: "clear", answer: "打扫", answer_cn: "打扫" }
+        ];
+
+        // 获取当前题目数组
+        function getQuestions() {
+            if (appState.quizType === 'vocabulary') {
+                return vocabQuestions;
+            } else if (appState.quizType === 'turtle') {
+                return turtleQuestions;
+            } else if (appState.quizType === 'cpp_basic') {
+                return cppBasicQuestions;
+            } else if (appState.quizType === 'cpp_top') {
+                return cppTopQuestions;
+            } else if (appState.quizType === 'cpp_vocabulary') {
+                return cppVocabQuestions;
+            } else if (appState.quizType === 'cpp_competition') {
+                return cppCompetitionQuestions;
+            } else if (appState.quizType === 'python_mid') {
+                return questionsMid;
+            } else if (appState.quizType === 'python_bottom') {
+                return questionsBottom;
+            } else if (appState.quizType === 'python_top') {
+                return questionsTop;
+            } else {
+                return questions;
+            }
+        }
+
+        // 初始化代码编辑器
+        function initCodeEditor() {
+            const textarea = document.getElementById('userAnswer');
+            const highlight = document.getElementById('userAnswerHighlight');
+            
+            if (!textarea || !highlight) return;
+
+            // 同步滚动
+            textarea.addEventListener('scroll', function() {
+                highlight.parentElement.scrollTop = this.scrollTop;
+                highlight.parentElement.scrollLeft = this.scrollLeft;
+            });
+
+            // 初始高亮
+            updateCodeHighlight();
+        }
+
+        // 更新代码高亮
+        function updateCodeHighlight() {
+            const textarea = document.getElementById('userAnswer');
+            const highlight = document.getElementById('userAnswerHighlight');
+            
+            if (!textarea || !highlight) return;
+
+            let code = textarea.value;
+            if (code) {
+                const lang = (appState.quizType === 'cpp_basic' || appState.quizType === 'cpp_top' || appState.quizType === 'cpp_vocabulary' || appState.quizType === 'cpp_competition') ? 'cpp' : 'python';
+                highlight.innerHTML = hljs.highlight(code, { language: lang }).value;
+            } else {
+                highlight.innerHTML = '';
+            }
+        }
+
+        // 应用状态
+        let appState = {
+            userName: '',
+            userId: '',
+            userClass: '',
+            currentIndex: 0,
+            answers: {},
+            results: {},
+            correctCount: 0,
+            wrongCount: 0,
+            answeredQuestions: new Set(),
+            quizType: '',
+            hintClicks: {},
+            submitted: false
+        };
+
+        // 自定义确认弹窗函数
+        function showCustomConfirm(message) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('customConfirmModal');
+                const messageEl = document.getElementById('customConfirmMessage');
+                const yesBtn = document.getElementById('customConfirmYes');
+                const noBtn = document.getElementById('customConfirmNo');
+                
+                messageEl.textContent = message;
+                modal.classList.remove('hidden');
+                
+                const handleYes = function() {
+                    modal.classList.add('hidden');
+                    yesBtn.removeEventListener('click', handleYes);
+                    noBtn.removeEventListener('click', handleNo);
+                    resolve(true);
+                };
+                
+                const handleNo = function() {
+                    modal.classList.add('hidden');
+                    yesBtn.removeEventListener('click', handleYes);
+                    noBtn.removeEventListener('click', handleNo);
+                    resolve(false);
+                };
+                
+                yesBtn.addEventListener('click', handleYes);
+                noBtn.addEventListener('click', handleNo);
+            });
+        }
+
+        // 初始化应用
+        function init() {
+            // 加载保存的状态
+            loadState();
+            
+            // 始终显示登录页面（学生端入口）
+            document.getElementById('studentLoginSection').classList.remove('hidden');
+            document.getElementById('selectionSection').classList.add('hidden');
+            
+            // 显示抖音账号悬浮块（仅在首页显示）
+            const douyinBlock = document.getElementById('douyinBlock');
+            if (douyinBlock) douyinBlock.classList.remove('hidden');
+            
+            // 设置登录页面背景
+            document.body.style.backgroundImage = "url('imge/封面背景.png')";
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
+            document.body.style.backgroundRepeat = 'no-repeat';
+            
+            // 生成题目导航
+            renderQuestionNav();
+            
+            // 点击输入框时隐藏答案
+            document.getElementById('userAnswer').addEventListener('focus', function() {
+                document.getElementById('hintSection').classList.add('hidden');
+            });
+
+            // 输入内容时隐藏答案
+            document.getElementById('userAnswer').addEventListener('input', function() {
+                document.getElementById('hintSection').classList.add('hidden');
+                updateCodeHighlight();
+            });
+
+            // 初始化代码编辑器
+            initCodeEditor();
+
+            // 恢复用户名输入框状态
+            const savedName = localStorage.getItem('pythonQuiz_userName');
+            if (savedName && document.getElementById('userName')) {
+                document.getElementById('userName').value = savedName;
+            }
+
+            // 检查并更新提交按钮状态
+            updateSubmitButtonState();
+
+            // 监听页面离开事件，防止误关闭丢失答题内容
+            window.addEventListener('beforeunload', function(e) {
+                const hasAnswers = Object.keys(appState.answers).length > 0;
+                const notSubmitted = !appState.submitted;
+                const isQuizPage = appState.currentView === 'quiz' || appState.currentView === 'result';
+                
+                if (hasAnswers && notSubmitted && isQuizPage) {
+                    e.preventDefault();
+                    e.returnValue = '关闭页面后内容将全部消失，是否确认关闭？';
+                    return '关闭页面后内容将全部消失，是否确认关闭？';
+                }
+            });
+        }
+
+        // 保存状态到localStorage
+        function saveState() {
+            localStorage.setItem('pythonQuiz_userName', appState.userName);
+            localStorage.setItem('pythonQuiz_userId', appState.userId);
+            localStorage.setItem('pythonQuiz_userClass', appState.userClass);
+            localStorage.setItem('pythonQuiz_currentIndex', appState.currentIndex);
+            localStorage.setItem('pythonQuiz_answers', JSON.stringify(appState.answers));
+            localStorage.setItem('pythonQuiz_results', JSON.stringify(Object.fromEntries(appState.answeredQuestions.entries())));
+            localStorage.setItem('pythonQuiz_correctCount', appState.correctCount);
+            localStorage.setItem('pythonQuiz_wrongCount', appState.wrongCount);
+            if (appState.quizType) {
+                localStorage.setItem('pythonQuiz_quizType', appState.quizType);
+            }
+            localStorage.setItem('pythonQuiz_hintClicks', JSON.stringify(appState.hintClicks));
+            localStorage.setItem('pythonQuiz_submitted', appState.submitted);
+        }
+
+        // 从localStorage加载状态
+        function loadState() {
+            const savedName = localStorage.getItem('pythonQuiz_userName');
+            const savedUserId = localStorage.getItem('pythonQuiz_userId');
+            const savedUserClass = localStorage.getItem('pythonQuiz_userClass');
+            const savedIndex = localStorage.getItem('pythonQuiz_currentIndex');
+            const savedAnswers = localStorage.getItem('pythonQuiz_answers');
+            const savedResults = localStorage.getItem('pythonQuiz_results');
+            const savedQuizType = localStorage.getItem('pythonQuiz_quizType');
+            const savedHintClicks = localStorage.getItem('pythonQuiz_hintClicks');
+            const savedSubmitted = localStorage.getItem('pythonQuiz_submitted');
+            
+            if (savedName) appState.userName = savedName;
+            if (savedUserId) appState.userId = savedUserId;
+            if (savedUserClass) appState.userClass = savedUserClass;
+            if (savedIndex) appState.currentIndex = parseInt(savedIndex);
+            if (savedAnswers) appState.answers = JSON.parse(savedAnswers);
+            if (savedResults) {
+                const results = JSON.parse(savedResults);
+                appState.answeredQuestions = new Set(Object.keys(results).map(Number));
+            }
+            if (savedQuizType) appState.quizType = savedQuizType;
+            appState.correctCount = parseInt(localStorage.getItem('pythonQuiz_correctCount') || '0');
+            appState.wrongCount = parseInt(localStorage.getItem('pythonQuiz_wrongCount') || '0');
+            if (savedHintClicks) appState.hintClicks = JSON.parse(savedHintClicks);
+            appState.submitted = savedSubmitted === 'true';
+        }
+
+        // 跳转到选择界面
+        function goToSelection() {
+            const nameInput = document.getElementById('userName');
+            const userIdInput = document.getElementById('userId');
+            const userClassInput = document.getElementById('userClass');
+            
+            // 如果元素不存在（已登录），从状态获取
+            if (!nameInput) {
+                document.getElementById('nameInputSection').classList.add('hidden');
+                document.getElementById('selectionSection').classList.remove('hidden');
+                return;
+            }
+            
+            const name = nameInput.value.trim();
+            if (!name) {
+                alert('请输入您的姓名');
+                nameInput.classList.add('animate-shake');
+                setTimeout(() => nameInput.classList.remove('animate-shake'), 400);
+                return;
+            }
+            
+            const userId = userIdInput ? userIdInput.value.trim() : '';
+            const userClass = userClassInput ? userClassInput.value.trim() : '';
+            
+            appState.userName = name;
+            appState.userId = userId;
+            appState.userClass = userClass;
+            saveState();
+            
+            document.getElementById('nameInputSection').classList.add('hidden');
+            document.getElementById('selectionSection').classList.remove('hidden');
+        }
+
+        // 学生登录函数
+        function studentLogin() {
+            const nameInput = document.getElementById('studentName');
+            const passwordInput = document.getElementById('studentPassword');
+            const nameError = document.getElementById('studentNameError');
+            const passwordError = document.getElementById('studentPasswordError');
+            const loginBtn = document.getElementById('studentLoginBtn');
+            
+            const name = nameInput.value.trim();
+            const password = passwordInput.value;
+            
+            // 清空错误提示
+            nameError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            nameInput.classList.remove('border-red-500');
+            passwordInput.classList.remove('border-red-500');
+            
+            // 验证姓名
+            if (!name) {
+                nameError.textContent = '此字段不能为空';
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+                return;
+            }
+            
+            // 验证密码
+            if (!password) {
+                passwordError.textContent = '此字段不能为空';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+                return;
+            }
+            
+            // 显示加载状态
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+            loginBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            // 模拟网络延迟
+            setTimeout(() => {
+                // 验证密码
+                if (password !== '123') {
+                    passwordError.textContent = '密码错误，请输入正确密码';
+                    passwordError.classList.remove('hidden');
+                    passwordInput.classList.add('border-red-500');
+                    
+                    // 恢复按钮
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = '登录';
+                    loginBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                    return;
+                }
+                
+                // 登录成功，保存用户信息
+                appState.userName = name;
+                appState.userId = '';
+                appState.userClass = '';
+                saveState();
+                
+                // 跳转到选择界面，隐藏抖音账号悬浮块
+                document.getElementById('studentLoginSection').classList.add('hidden');
+                document.getElementById('selectionSection').classList.remove('hidden');
+                const douyinBlock = document.getElementById('douyinBlock');
+                if (douyinBlock) douyinBlock.classList.add('hidden');
+                
+                document.body.style.backgroundImage = "url('imge/第二页面背景.png')";
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center';
+                document.body.style.backgroundRepeat = 'no-repeat';
+            }, 500);
+        }
+
+        // 切换学生端密码显示/隐藏
+        function toggleStudentPassword() {
+            const passwordInput = document.getElementById('studentPassword');
+            const showIcon = document.getElementById('studentShowIcon');
+            const hideIcon = document.getElementById('studentHideIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                showIcon.classList.add('hidden');
+                hideIcon.classList.remove('hidden');
+            } else {
+                passwordInput.type = 'password';
+                showIcon.classList.remove('hidden');
+                hideIcon.classList.add('hidden');
+            }
+        }
+
+        // 验证学生姓名（失焦时）
+        function validateStudentName() {
+            const nameInput = document.getElementById('studentName');
+            const nameError = document.getElementById('studentNameError');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                nameError.textContent = '此字段不能为空';
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-500');
+            } else {
+                nameError.classList.add('hidden');
+                nameInput.classList.remove('border-red-500');
+            }
+        }
+
+        // 验证学生密码（失焦时）
+        function validateStudentPassword() {
+            const passwordInput = document.getElementById('studentPassword');
+            const passwordError = document.getElementById('studentPasswordError');
+            const password = passwordInput.value;
+            
+            if (!password) {
+                passwordError.textContent = '此字段不能为空';
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-red-500');
+            } else {
+                passwordError.classList.add('hidden');
+                passwordInput.classList.remove('border-red-500');
+            }
+        }
+
+        // 筛选选项卡
+        function filterCards(lang) {
+            const cards = document.querySelectorAll('.filter-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-gray-800', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            let activeBtnId = 'filterAll';
+            if (lang === 'scratch') activeBtnId = 'filterScratch';
+            else if (lang === 'python') activeBtnId = 'filterPython';
+            else if (lang === 'cpp') activeBtnId = 'filterCpp';
+            
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-200', 'text-gray-700');
+                activeBtn.classList.add('bg-gray-800', 'text-white');
+            }
+            
+            cards.forEach(card => {
+                if (lang === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    if (card.getAttribute('data-lang') === lang) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // 确认返回登录页面
+        async function confirmBackToLogin() {
+            const confirmed = await showCustomConfirm('关闭页面后内容将全部消失，是否确认关闭？');
+            if (confirmed) {
+                goBackToNameInput();
+            }
+        }
+
+        // 返回登录界面（重新输入姓名）
+        function goBackToNameInput() {
+            // 清除用户状态
+            appState.userName = '';
+            appState.userId = '';
+            appState.userClass = '';
+            appState.quizType = '';
+            appState.currentIndex = 0;
+            appState.answers = {};
+            appState.results = {};
+            appState.answeredQuestions = new Set();
+            appState.correctCount = 0;
+            appState.wrongCount = 0;
+            saveState();
+            
+            // 返回登录页面
+            document.getElementById('selectionSection').classList.add('hidden');
+            document.getElementById('studentLoginSection').classList.remove('hidden');
+            const douyinBlock = document.getElementById('douyinBlock');
+            if (douyinBlock) douyinBlock.classList.remove('hidden');
+            
+            // 恢复首页背景图片
+            document.body.style.backgroundImage = "url('imge/封面背景.png')";
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center';
+            document.body.style.backgroundRepeat = 'no-repeat';
+            
+            // 清空登录表单
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentPassword').value = '';
+            
+            // 重置登录按钮状态
+            const loginBtn = document.getElementById('studentLoginBtn');
+            loginBtn.disabled = false;
+            loginBtn.textContent = '登录';
+            loginBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            
+            // 清空错误提示
+            document.getElementById('studentNameError').classList.add('hidden');
+            document.getElementById('studentPasswordError').classList.add('hidden');
+            document.getElementById('studentName').classList.remove('border-red-500');
+            document.getElementById('studentPassword').classList.remove('border-red-500');
+        }
+
+        // 返回选择默写类型页面
+        async function backToSelection() {
+            const confirmed = await showCustomConfirm('关闭页面后内容将全部消失，是否确认关闭？');
+            if (!confirmed) {
+                return;
+            }
+            
+            // 清空当前默写内容
+            appState.currentIndex = 0;
+            appState.answers = {};
+            appState.results = {};
+            appState.correctCount = 0;
+            appState.wrongCount = 0;
+            appState.answeredQuestions = new Set();
+            appState.hintClicks = {};
+            localStorage.removeItem('pythonQuiz_hintClicks');
+            saveState();
+            
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('selectionSection').classList.remove('hidden');
+        }
+
+        // 选择默写类型
+        function selectQuizType(type) {
+            if (type === 'scratch') {
+                alert('该功能正在开发中，敬请期待！');
+                return;
+            }
+            
+            // 重置提示点击次数（切换题目类型时）
+            appState.hintClicks = {};
+            localStorage.removeItem('pythonQuiz_hintClicks');
+            
+            appState.quizType = type;
+            saveState();
+            
+            document.getElementById('selectionSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            const douyinBlock = document.getElementById('douyinBlock');
+            if (douyinBlock) douyinBlock.classList.add('hidden');
+            
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const userInfoDisplay = document.getElementById('userInfoDisplay');
+            const totalQuestionsEl = document.getElementById('totalQuestions');
+            
+            if (userNameDisplay) userNameDisplay.textContent = appState.userName;
+            
+            let userInfo = [];
+            if (appState.userId) userInfo.push('学号: ' + appState.userId);
+            if (appState.userClass) userInfo.push('班级: ' + appState.userClass);
+            if (userInfoDisplay) userInfoDisplay.textContent = userInfo.join(' | ');
+            
+            const questions = getQuestions();
+            if (totalQuestionsEl) totalQuestionsEl.textContent = questions.length;
+            
+            appState.currentIndex = 0;
+            appState.answers = {};
+            appState.results = {};
+            appState.correctCount = 0;
+            appState.wrongCount = 0;
+            appState.answeredQuestions = new Set();
+            appState.submitted = false;
+            saveState();
+            
+            renderQuestion();
+            updateStats();
+            updateHintButtonState();
+            updateSubmitButtonState();
+            
+            // turtle类型默写禁用提示按钮
+            if (appState.quizType === 'turtle') {
+                const btn = document.getElementById('showAnswerBtn');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    btn.classList.remove('hover:bg-gray-200', 'transform', 'hover:scale-105', 'active:scale-95');
+                }
+            }
+        }
+
+        // 开始测验（保留兼容性和状态恢复）
+        function startQuiz() {
+            const name = appState.userName;
+            if (!name) {
+                const nameInput = document.getElementById('userName');
+                if (nameInput) {
+                    const inputName = nameInput.value.trim();
+                    if (inputName) {
+                        appState.userName = inputName;
+                    }
+                }
+            }
+            
+            if (!appState.userName) {
+                alert('请输入您的姓名');
+                const nameInput = document.getElementById('userName');
+                if (nameInput) {
+                    nameInput.classList.add('animate-shake');
+                    setTimeout(() => nameInput.classList.remove('animate-shake'), 400);
+                }
+                return;
+            }
+            
+            const userIdInput = document.getElementById('userId');
+            const userClassInput = document.getElementById('userClass');
+            const userId = appState.userId || (userIdInput ? userIdInput.value.trim() : '');
+            const userClass = appState.userClass || (userClassInput ? userClassInput.value.trim() : '');
+            
+            appState.userName = name;
+            appState.userId = userId;
+            appState.userClass = userClass;
+            saveState();
+            
+            document.getElementById('nameInputSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('userNameDisplay').textContent = name;
+            
+            // 显示学号和班级信息
+            let userInfo = [];
+            if (appState.userId) userInfo.push('学号: ' + appState.userId);
+            if (appState.userClass) userInfo.push('班级: ' + appState.userClass);
+            document.getElementById('userInfoDisplay').textContent = userInfo.join(' | ');
+            
+            renderQuestion();
+            updateStats();
+        }
+
+        // 渲染题目导航
+        function renderQuestionNav() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            
+            getQuestions().forEach((q, index) => {
+                const dot = document.createElement('button');
+                const isAnswered = appState.answeredQuestions.has(q.id);
+                const isCorrect = appState.results[q.id] === true;
+                
+                dot.className = `nav-dot w-8 h-8 rounded-full text-xs font-medium transition-all ${
+                    index === appState.currentIndex 
+                        ? 'bg-blue-500 text-white' 
+                        : isAnswered 
+                            ? isCorrect 
+                                ? 'bg-green-500 text-white' 
+                                : 'bg-red-500 text-white'
+                            : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                }`;
+                dot.textContent = q.id;
+                dot.onclick = () => jumpToQuestion(index);
+                
+                nav.appendChild(dot);
+            });
+        }
+
+        // 更新提示按钮状态
+        function updateHintButtonState() {
+            const btn = document.getElementById('showAnswerBtn');
+            
+            // turtle类型始终禁用提示按钮
+            if (appState.quizType === 'turtle') {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.classList.remove('hover:bg-gray-200', 'transform', 'hover:scale-105', 'active:scale-95');
+                return;
+            }
+            
+            const q = getQuestions()[appState.currentIndex];
+            const qId = q.id;
+            const clickCount = appState.hintClicks[qId] || 0;
+            
+            if (clickCount >= 1) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.classList.remove('hover:bg-gray-200', 'transform', 'hover:scale-105', 'active:scale-95');
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.classList.add('hover:bg-gray-200', 'transform', 'hover:scale-105', 'active:scale-95');
+            }
+        }
+
+        // 更新提交按钮状态
+        function updateSubmitButtonState() {
+            const btn = document.getElementById('submitToCloudBtn');
+            if (!btn) return;
+            
+            if (appState.submitted) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 已提交';
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg> 提交成绩';
+            }
+        }
+
+        // 渲染当前题目
+        function renderQuestion() {
+            const questions = getQuestions();
+            if (!questions || questions.length === 0) {
+                alert('没有找到题目，请返回重新选择');
+                document.getElementById('quizSection').classList.add('hidden');
+                document.getElementById('selectionSection').classList.remove('hidden');
+                return;
+            }
+            
+            const q = questions[appState.currentIndex];
+            if (!q) {
+                appState.currentIndex = 0;
+                saveState();
+                const newQ = getQuestions()[0];
+                if (!newQ) return;
+            }
+            
+            const currentQ = questions[appState.currentIndex];
+            
+            document.getElementById('currentQuestionNum').textContent = appState.currentIndex + 1;
+            document.getElementById('questionBadgeNum').textContent = currentQ.id;
+            document.getElementById('questionText').textContent = currentQ.question;
+            
+            // 渲染子题目
+            const subQuestionsContainer = document.getElementById('subQuestionsContainer');
+            const answerSection = document.getElementById('answerSection');
+            const actionButtons = document.getElementById('actionButtons');
+            
+            if (currentQ.subQuestions && currentQ.subQuestions.length > 0) {
+                subQuestionsContainer.classList.remove('hidden');
+                answerSection.classList.add('hidden');
+                subQuestionsContainer.innerHTML = '';
+                
+                currentQ.subQuestions.forEach((subQ, index) => {
+                    const subQDiv = document.createElement('div');
+                    subQDiv.className = 'bg-gray-50 rounded-lg p-3 sm:p-4 border-l-4 border-blue-400';
+                    subQDiv.innerHTML = `
+                        <div class="flex items-start gap-2 sm:gap-3">
+                            <div class="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 bg-blue-400 rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold text-xs sm:text-sm">${index + 1}</span>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm sm:text-base font-medium text-gray-700 mb-2">${subQ.question}</p>
+                                <div class="code-editor-container relative border-2 border-gray-200 rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors">
+                                    <div class="code-editor-header bg-gray-100 px-2 py-1 flex items-center justify-between border-b border-gray-200">
+                                        <span class="text-xs text-gray-500">Python</span>
+                                    </div>
+                                    <div class="code-editor-wrapper sub-editor">
+                                        <pre class="code-highlight"><code id="subAnswerHighlight_${index}" class="language-python"></code></pre>
+                                        <input type="text" 
+                                            id="subAnswer_${index}" 
+                                            data-sub-index="${index}"
+                                            placeholder="请输入Python代码...">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    subQuestionsContainer.appendChild(subQDiv);
+                    
+                    // 恢复之前保存的子题目答案
+                    const savedSubAnswers = appState.answers[q.id + '_sub'] || {};
+                    if (savedSubAnswers[index] !== undefined) {
+                        document.getElementById('subAnswer_' + index).value = savedSubAnswers[index];
+                        // 更新高亮
+                        const code = savedSubAnswers[index];
+                        if (code) {
+                            const highlightEl = document.getElementById('subAnswerHighlight_' + index);
+                            if (highlightEl) {
+                                const lang = (appState.quizType === 'cpp_basic' || appState.quizType === 'cpp_top' || appState.quizType === 'cpp_vocabulary' || appState.quizType === 'cpp_competition') ? 'cpp' : 'python';
+                                highlightEl.innerHTML = hljs.highlight(code, { language: lang }).value;
+                            }
+                        }
+                    }
+                    
+                    // 输入时保存答案并更新高亮
+                    document.getElementById('subAnswer_' + index).addEventListener('input', function() {
+                        // 输入时隐藏提示
+                        const hintSection = document.getElementById('hintSection');
+                        if (hintSection) hintSection.classList.add('hidden');
+                        
+                        const subAnswers = appState.answers[q.id + '_sub'] || {};
+                        subAnswers[index] = this.value;
+                        appState.answers[q.id + '_sub'] = subAnswers;
+                        saveState();
+                        // 更新高亮
+                        const highlightEl = document.getElementById('subAnswerHighlight_' + index);
+                        if (highlightEl) {
+                            if (this.value) {
+                                const lang = (appState.quizType === 'cpp_basic' || appState.quizType === 'cpp_top' || appState.quizType === 'cpp_vocabulary' || appState.quizType === 'cpp_competition') ? 'cpp' : 'python';
+                                highlightEl.innerHTML = hljs.highlight(this.value, { language: lang }).value;
+                            } else {
+                                highlightEl.innerHTML = '';
+                            }
+                        }
+                    });
+                    
+                    // 聚焦时隐藏提示
+                    document.getElementById('subAnswer_' + index).addEventListener('focus', function() {
+                        const hintSection = document.getElementById('hintSection');
+                        if (hintSection) hintSection.classList.add('hidden');
+                    });
+                });
+            } else {
+                subQuestionsContainer.classList.add('hidden');
+                answerSection.classList.remove('hidden');
+            }
+            
+            // 操作按钮始终显示
+            actionButtons.classList.remove('hidden');
+            
+            // 恢复用户之前输入的答案
+            const savedAnswer = appState.answers[q.id] || '';
+            document.getElementById('userAnswer').value = savedAnswer;
+            updateCodeHighlight();
+            
+            // 清除之前的反馈
+            document.getElementById('feedbackSection').classList.add('hidden');
+            document.getElementById('hintSection').classList.add('hidden');
+            
+            // 恢复之前的答案状态
+            if (appState.answeredQuestions.has(q.id)) {
+                const wasCorrect = appState.results[q.id];
+                
+                // 准备所有可能的正确答案
+                const allPossibleAnswers = [];
+                if (q.answer) allPossibleAnswers.push(q.answer);
+                if (q.answer_cn) allPossibleAnswers.push(q.answer_cn);
+                if (q.answers && Array.isArray(q.answers)) {
+                    allPossibleAnswers.push(...q.answers);
+                }
+                
+                // 如果有子题目，显示子题目反馈
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    const savedSubAnswers = appState.answers[q.id + '_sub'] || {};
+                    const subResults = [];
+                    
+                    q.subQuestions.forEach((subQ, idx) => {
+                        const userAnswer = savedSubAnswers[idx] || '';
+                        if (!userAnswer) {
+                            subResults.push({ index: idx, correct: false, empty: true });
+                            return;
+                        }
+                        
+                        const normalizedUser = normalizeAnswer(userAnswer);
+                        let isCorrect = false;
+                        const subAnswers = [];
+                        if (subQ.answer) subAnswers.push(subQ.answer);
+                        if (subQ.answer_cn) subAnswers.push(subQ.answer_cn);
+                        if (subQ.answers && Array.isArray(subQ.answers)) {
+                            subAnswers.push(...subQ.answers);
+                        }
+                        
+                        for (const ans of subAnswers) {
+                            if (ans && normalizedUser === normalizeAnswer(ans)) {
+                                isCorrect = true;
+                                break;
+                            }
+                        }
+                        
+                        subResults.push({ index: idx, correct: isCorrect, empty: false });
+                    });
+                    
+                    showSubQuestionFeedback(wasCorrect, subResults, q.subQuestions);
+                } else {
+                    showFeedback(wasCorrect, q.answer, allPossibleAnswers);
+                }
+                
+                // 禁用测试答案按钮
+                const testBtn = document.getElementById('checkBtn');
+                testBtn.disabled = true;
+                testBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                
+                // 禁用清除按钮
+                const clearBtn = document.getElementById('clearBtn');
+                clearBtn.disabled = true;
+                clearBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                
+                // 设置答案输入区域为只读
+                const userAnswerInput = document.getElementById('userAnswer');
+                userAnswerInput.readOnly = true;
+                userAnswerInput.classList.add('bg-gray-100', 'cursor-not-allowed');
+                
+                // 禁用子题目输入框
+                const subInputs = document.querySelectorAll('[id^="subAnswer_"]');
+                subInputs.forEach(input => {
+                    input.readOnly = true;
+                    input.classList.add('bg-gray-100', 'cursor-not-allowed');
+                });
+                
+                // 有子题目时隐藏大答案框，按钮始终显示
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    answerSection.classList.add('hidden');
+                    actionButtons.classList.remove('hidden');
+                }
+            }
+            
+            // 更新导航
+            renderQuestionNav();
+            
+            // 更新进度条
+            const progress = ((appState.currentIndex + 1) / getQuestions().length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // 更新按钮状态
+            updateNavigationButtons();
+            
+            // 重置提交按钮状态
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            // 重置测试答案按钮状态（如果题目未提交）
+            const testBtn = document.getElementById('checkBtn');
+            if (!appState.answeredQuestions.has(getQuestions()[appState.currentIndex].id)) {
+                testBtn.disabled = false;
+                testBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            // 重置清除按钮状态（如果题目未提交）
+            const clearBtn = document.getElementById('clearBtn');
+            if (!appState.answeredQuestions.has(getQuestions()[appState.currentIndex].id)) {
+                clearBtn.disabled = false;
+                clearBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            // 重置答案输入区域状态（如果题目未提交）
+            const userAnswerInput = document.getElementById('userAnswer');
+            if (!appState.answeredQuestions.has(getQuestions()[appState.currentIndex].id)) {
+                userAnswerInput.readOnly = false;
+                userAnswerInput.classList.remove('bg-gray-100', 'cursor-not-allowed');
+                
+                // 重置大答案框显示状态
+                const answerSection = document.getElementById('answerSection');
+                const currentQ = getQuestions()[appState.currentIndex];
+                if (currentQ.subQuestions && currentQ.subQuestions.length > 0) {
+                    answerSection.classList.add('hidden');
+                } else {
+                    answerSection.classList.remove('hidden');
+                }
+                
+                // 操作按钮始终显示
+                actionButtons.classList.remove('hidden');
+            }
+            
+            // 添加动画
+            const container = document.getElementById('questionContainer');
+            container.classList.remove('animate-fadeIn');
+            void container.offsetWidth; // 触发重绘
+            container.classList.add('animate-fadeIn');
+        }
+
+        // 更新导航按钮状态
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = appState.currentIndex === 0;
+            document.getElementById('prevBtn').classList.toggle('opacity-50', appState.currentIndex === 0);
+            
+            const isLastQuestion = appState.currentIndex === getQuestions().length - 1;
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (isLastQuestion) {
+                nextBtn.innerHTML = `<span class="flex items-center justify-center gap-2">提交测验 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>`;
+            } else {
+                nextBtn.innerHTML = `下一题 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>`;
+            }
+        }
+
+        // 提交答案
+        function submitAnswer() {
+            const q = getQuestions()[appState.currentIndex];
+            const userAnswer = document.getElementById('userAnswer').value.trim();
+            
+            // 检查是否有子题目
+            if (q.subQuestions && q.subQuestions.length > 0) {
+                // 验证所有子题目
+                let allCorrect = true;
+                const subResults = [];
+                const subAnswersData = {};
+                
+                for (let i = 0; i < q.subQuestions.length; i++) {
+                    const subInput = document.getElementById('subAnswer_' + i);
+                    const userSubAnswer = subInput ? subInput.value.trim() : '';
+                    
+                    // 保存用户答案
+                    subAnswersData[i] = userSubAnswer;
+                    
+                    if (!userSubAnswer) {
+                        allCorrect = false;
+                        subResults.push({ index: i, correct: false, empty: true });
+                        continue;
+                    }
+                    
+                    const normalizedUser = normalizeAnswer(userSubAnswer);
+                    const subQ = q.subQuestions[i];
+                    
+                    let isSubCorrect = false;
+                    const subAnswers = [];
+                    if (subQ.answer) subAnswers.push(subQ.answer);
+                    if (subQ.answer_cn) subAnswers.push(subQ.answer_cn);
+                    if (subQ.answers && Array.isArray(subQ.answers)) {
+                        subAnswers.push(...subQ.answers);
+                    }
+                    
+                    for (const ans of subAnswers) {
+                        if (ans && normalizedUser === normalizeAnswer(ans)) {
+                            isSubCorrect = true;
+                            break;
+                        }
+                    }
+                    
+                    subResults.push({ index: i, correct: isSubCorrect, empty: false });
+                    if (!isSubCorrect) allCorrect = false;
+                }
+                
+                // 禁用按钮防止重复提交
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                
+                // 弹出二次确认对话框
+                if (!confirm('确认提交答案？提交后将无法修改')) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    return;
+                }
+                
+                // 保存用户答案（包括子题目答案）
+                appState.answers[q.id] = '';
+                appState.answers[q.id + '_sub'] = subAnswersData;
+                appState.results[q.id] = allCorrect;
+                appState.answeredQuestions.add(q.id);
+                
+                if (allCorrect) {
+                    appState.correctCount++;
+                } else {
+                    appState.wrongCount++;
+                }
+                
+                saveState();
+                updateStats();
+                
+                // 显示正确答案
+                showSubQuestionFeedback(allCorrect, subResults, q.subQuestions);
+                
+                // 禁用所有输入
+                disableInputs();
+                return;
+            }
+            
+            // 原有的普通题目验证逻辑
+            if (!userAnswer) {
+                document.getElementById('userAnswer').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('userAnswer').classList.remove('animate-shake'), 400);
+                return;
+            }
+            
+            // 禁用按钮防止重复提交
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // 弹出二次确认对话框
+            if (!confirm('确认提交答案？提交后将无法修改')) {
+                // 用户取消提交，恢复按钮状态
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+            
+            // 保存用户答案
+            appState.answers[q.id] = userAnswer;
+            
+            // 标准化答案进行比对
+            const normalizedUser = normalizeAnswer(userAnswer);
+            
+            // 检查用户答案是否匹配任何一个备选答案
+            let isCorrect = false;
+            
+            // 收集所有可能的正确答案
+            const allPossibleAnswers = [];
+            
+            // 添加主要答案
+            if (q.answer) {
+                allPossibleAnswers.push(q.answer);
+            }
+            
+            // 添加中文答案（如果存在）
+            if (q.answer_cn) {
+                allPossibleAnswers.push(q.answer_cn);
+            }
+            
+            // 添加答案数组（如果存在）
+            if (q.answers && Array.isArray(q.answers)) {
+                allPossibleAnswers.push(...q.answers);
+            }
+            
+            // 检查是否匹配任何一个答案，并验证缩进
+            for (const ans of allPossibleAnswers) {
+                if (ans) {
+                    // 先检查缩进（针对包含换行的答案）
+                    const hasNewline = ans.includes('\n');
+                    if (hasNewline) {
+                        if (checkPythonIndentation(userAnswer, ans) && strictNormalizeAnswer(userAnswer) === strictNormalizeAnswer(ans)) {
+                            isCorrect = true;
+                            break;
+                        }
+                    } else {
+                        // 简单答案直接比较
+                        if (normalizedUser === normalizeAnswer(ans)) {
+                            isCorrect = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            appState.results[q.id] = isCorrect;
+            appState.answeredQuestions.add(q.id);
+            
+            if (isCorrect) {
+                appState.correctCount++;
+            } else {
+                appState.wrongCount++;
+            }
+            
+            saveState();
+            
+            // 显示正确答案
+            const displayAnswer = allPossibleAnswers.length > 0 ? allPossibleAnswers[0] : '无答案';
+            
+            showFeedback(isCorrect, displayAnswer, allPossibleAnswers);
+            
+            // 禁用测试答案按钮
+            const testBtn = document.getElementById('checkBtn');
+            testBtn.disabled = true;
+            testBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // 禁用清除按钮
+            const clearBtn = document.getElementById('clearBtn');
+            clearBtn.disabled = true;
+            clearBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // 设置答案输入区域为只读
+            const userAnswerInput = document.getElementById('userAnswer');
+            userAnswerInput.readOnly = true;
+            userAnswerInput.classList.add('bg-gray-100', 'cursor-not-allowed');
+            
+            renderQuestionNav();
+            updateStats();
+        }
+
+        // 测试答案（只显示正确性，不更新统计）
+        function testAnswer() {
+            const q = getQuestions()[appState.currentIndex];
+            const userAnswer = document.getElementById('userAnswer').value.trim();
+            
+            // 检查是否有子题目
+            if (q.subQuestions && q.subQuestions.length > 0) {
+                // 验证所有子题目
+                let allCorrect = true;
+                const subResults = [];
+                
+                for (let i = 0; i < q.subQuestions.length; i++) {
+                    const subInput = document.getElementById('subAnswer_' + i);
+                    const userSubAnswer = subInput ? subInput.value.trim() : '';
+                    
+                    if (!userSubAnswer) {
+                        allCorrect = false;
+                        subResults.push({ index: i, correct: false, empty: true });
+                        continue;
+                    }
+                    
+                    const normalizedUser = normalizeAnswer(userSubAnswer);
+                    const subQ = q.subQuestions[i];
+                    
+                    let isSubCorrect = false;
+                    const subAnswers = [];
+                    if (subQ.answer) subAnswers.push(subQ.answer);
+                    if (subQ.answer_cn) subAnswers.push(subQ.answer_cn);
+                    if (subQ.answers && Array.isArray(subQ.answers)) {
+                        subAnswers.push(...subQ.answers);
+                    }
+                    
+                    for (const ans of subAnswers) {
+                        if (ans && normalizedUser === normalizeAnswer(ans)) {
+                            isSubCorrect = true;
+                            break;
+                        }
+                    }
+                    
+                    subResults.push({ index: i, correct: isSubCorrect, empty: false });
+                    if (!isSubCorrect) allCorrect = false;
+                }
+                
+                showSubQuestionTestFeedback(allCorrect, subResults, q.subQuestions);
+                return;
+            }
+            
+            // 原有的普通题目验证逻辑
+            if (!userAnswer) {
+                document.getElementById('userAnswer').classList.add('animate-shake');
+                setTimeout(() => document.getElementById('userAnswer').classList.remove('animate-shake'), 400);
+                return;
+            }
+            
+            // 标准化答案进行比对
+            const normalizedUser = normalizeAnswer(userAnswer);
+            
+            // 检查用户答案是否匹配任何一个备选答案
+            let isCorrect = false;
+            
+            // 收集所有可能的正确答案
+            const allPossibleAnswers = [];
+            
+            if (q.answer) allPossibleAnswers.push(q.answer);
+            if (q.answer_cn) allPossibleAnswers.push(q.answer_cn);
+            if (q.answers && Array.isArray(q.answers)) {
+                allPossibleAnswers.push(...q.answers);
+            }
+            
+            // 检查是否匹配任何一个答案
+            for (const ans of allPossibleAnswers) {
+                if (ans && normalizedUser === normalizeAnswer(ans)) {
+                    isCorrect = true;
+                    break;
+                }
+            }
+            
+            // 显示正确性反馈（不显示正确答案）
+            showTestFeedback(isCorrect);
+        }
+
+        // 显示测试反馈（只显示正确性，不显示答案）
+        function showTestFeedback(isCorrect) {
+            const feedbackSection = document.getElementById('feedbackSection');
+            const feedbackContent = document.getElementById('feedbackContent');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            
+            feedbackSection.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackContent.className = 'p-4 rounded-xl border-2 correct-answer animate-pulse-once';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-green-700';
+                feedbackTitle.textContent = '答案正确！';
+                feedbackDetail.innerHTML = `<span class="text-green-600">您的答案是正确的，请提交答案再继续下一题。</span>`;
+            } else {
+                feedbackContent.className = 'p-4 rounded-xl border-2 wrong-answer animate-shake';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-red-700';
+                feedbackTitle.textContent = '回答错误';
+                feedbackDetail.innerHTML = `<span class="text-red-600">您的答案不正确，请检查后重新填写。</span>`;
+            }
+        }
+
+        // 显示子题目测试反馈（只显示正确性）
+        function showSubQuestionTestFeedback(allCorrect, subResults, subQuestions) {
+            const feedbackSection = document.getElementById('feedbackSection');
+            const feedbackContent = document.getElementById('feedbackContent');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            
+            feedbackSection.classList.remove('hidden');
+            
+            let resultsHtml = '<div class="space-y-2 mt-2">';
+            subResults.forEach((result, idx) => {
+                const subQ = subQuestions[idx];
+                let statusClass, statusIcon, statusText;
+                
+                if (result.empty) {
+                    statusClass = 'bg-amber-50 border-amber-200';
+                    statusIcon = '⚠️';
+                    statusText = '未填写';
+                } else if (result.correct) {
+                    statusClass = 'bg-green-50 border-green-200';
+                    statusIcon = '✅';
+                    statusText = '正确';
+                } else {
+                    statusClass = 'bg-red-50 border-red-200';
+                    statusIcon = '❌';
+                    statusText = '错误';
+                }
+                
+                resultsHtml += `
+                    <div class="${statusClass} border rounded-lg p-2 text-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium text-gray-700">${idx + 1}. ${escapeHtml(subQ.question)}</span>
+                            <span class="${result.correct ? 'text-green-600' : result.empty ? 'text-amber-600' : 'text-red-600'}">${statusIcon} ${statusText}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            resultsHtml += '</div>';
+            
+            if (allCorrect) {
+                feedbackContent.className = 'p-4 rounded-xl border-2 correct-answer animate-pulse-once';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-green-700';
+                feedbackTitle.textContent = '所有子题目答案正确！';
+                feedbackDetail.innerHTML = `<span class="text-green-600">您的答案全部正确，请提交答案再继续下一题。</span>${resultsHtml}`;
+            } else {
+                feedbackContent.className = 'p-4 rounded-xl border-2 wrong-answer animate-shake';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-red-700';
+                feedbackTitle.textContent = '部分题目回答错误';
+                feedbackDetail.innerHTML = `<span class="text-red-600">请检查以下题目后重新填写。</span>${resultsHtml}`;
+            }
+        }
+
+        // 标准化答案
+        function normalizeAnswer(answer) {
+            return answer.toLowerCase()
+                .replace(/[\n\r]+/g, '\n')
+                .trim();
+        }
+        
+        // 检查Python代码缩进是否正确
+        function checkPythonIndentation(userAnswer, correctAnswer) {
+            const userLines = userAnswer.split('\n');
+            const correctLines = correctAnswer.split('\n');
+            
+            for (let i = 0; i < correctLines.length; i++) {
+                const userLine = userLines[i] || '';
+                const correctLine = correctLines[i];
+                
+                if (correctLine.includes(':') && i < correctLines.length - 1) {
+                    const nextLine = correctLines[i + 1];
+                    if (nextLine && nextLine.trim().length > 0) {
+                        const correctIndent = nextLine.match(/^(\s*)/)[1].length;
+                        const userIndent = userLines[i + 1] ? userLines[i + 1].match(/^(\s*)/)[1].length : 0;
+                        
+                        if (userIndent < correctIndent) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+        
+        // 严格标准化答案（用于精确匹配）
+        function strictNormalizeAnswer(answer) {
+            return answer.toLowerCase()
+                .replace(/[\n\r]+/g, '\n')
+                .replace(/\s+/g, ' ')
+                .replace(/,\s*/g, ',')
+                .replace(/\s*,\s*/g, ',')
+                .trim();
+        }
+
+        // 显示反馈
+        function showFeedback(isCorrect, correctAnswer, allPossibleAnswers = []) {
+            const feedbackSection = document.getElementById('feedbackSection');
+            const feedbackContent = document.getElementById('feedbackContent');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            
+            feedbackSection.classList.remove('hidden');
+            
+            if (isCorrect) {
+                feedbackContent.className = 'p-4 rounded-xl border-2 correct-answer animate-pulse-once';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-green-700';
+                feedbackTitle.textContent = '回答正确！';
+                feedbackDetail.innerHTML = `<span class="text-green-600">太棒了，您的答案完全正确！</span>`;
+            } else {
+                feedbackContent.className = 'p-4 rounded-xl border-2 wrong-answer animate-shake';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-red-700';
+                feedbackTitle.textContent = '回答错误';
+                
+                // 显示所有可能的正确答案
+                if (allPossibleAnswers && allPossibleAnswers.length > 0) {
+                    let answersHtml = '<p class="text-red-600 mb-2">正确答案：</p>';
+                    allPossibleAnswers.forEach((ans, index) => {
+                        answersHtml += `<code class="block bg-white/50 p-2 rounded text-sm text-gray-800 font-mono mb-1">${escapeHtml(ans)}</code>`;
+                    });
+                    feedbackDetail.innerHTML = answersHtml;
+                } else {
+                    feedbackDetail.innerHTML = `
+                        <p class="text-red-600 mb-2">正确答案：</p>
+                        <code class="block bg-white/50 p-2 rounded text-sm text-gray-800 font-mono">${escapeHtml(correctAnswer)}</code>
+                    `;
+                }
+            }
+        }
+
+        // 显示子题目提交反馈（显示正确答案）
+        function showSubQuestionFeedback(allCorrect, subResults, subQuestions) {
+            const feedbackSection = document.getElementById('feedbackSection');
+            const feedbackContent = document.getElementById('feedbackContent');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            
+            feedbackSection.classList.remove('hidden');
+            
+            let resultsHtml = '<div class="space-y-2 mt-2">';
+            subResults.forEach((result, idx) => {
+                const subQ = subQuestions[idx];
+                let statusClass, statusIcon, statusText;
+                
+                if (result.empty) {
+                    statusClass = 'bg-amber-50 border-amber-200';
+                    statusIcon = '⚠️';
+                    statusText = '未填写';
+                } else if (result.correct) {
+                    statusClass = 'bg-green-50 border-green-200';
+                    statusIcon = '✅';
+                    statusText = '正确';
+                } else {
+                    statusClass = 'bg-red-50 border-red-200';
+                    statusIcon = '❌';
+                    statusText = '错误';
+                }
+                
+                let correctAnswer = subQ.answer || '';
+                if (subQ.answer_cn && subQ.answer_cn !== subQ.answer) {
+                    correctAnswer += ' / ' + subQ.answer_cn;
+                }
+                
+                resultsHtml += `
+                    <div class="${statusClass} border rounded-lg p-2 text-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium text-gray-700">${idx + 1}. ${escapeHtml(subQ.question)}</span>
+                            <span class="${result.correct ? 'text-green-600' : result.empty ? 'text-amber-600' : 'text-red-600'}">${statusIcon} ${statusText}</span>
+                        </div>
+                        ${!result.correct ? `<div class="mt-1 text-gray-600">正确答案: <code class="bg-white/50 px-1 rounded">${escapeHtml(correctAnswer)}</code></div>` : ''}
+                    </div>
+                `;
+            });
+            resultsHtml += '</div>';
+            
+            if (allCorrect) {
+                feedbackContent.className = 'p-4 rounded-xl border-2 correct-answer animate-pulse-once';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-green-700';
+                feedbackTitle.textContent = '恭喜！所有题目回答正确！';
+                feedbackDetail.innerHTML = `<span class="text-green-600">太棒了，您的答案全部正确！</span>${resultsHtml}`;
+            } else {
+                feedbackContent.className = 'p-4 rounded-xl border-2 wrong-answer animate-shake';
+                feedbackIcon.innerHTML = `<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                feedbackTitle.className = 'font-semibold mb-1 text-red-700';
+                feedbackTitle.textContent = '题目已提交';
+                feedbackDetail.innerHTML = `<span class="text-gray-600">您的答案已提交，以下是正确答案：</span>${resultsHtml}`;
+            }
+        }
+
+        // 禁用所有输入函数
+        function disableInputs() {
+            const testBtn = document.getElementById('checkBtn');
+            testBtn.disabled = true;
+            testBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            const clearBtn = document.getElementById('clearBtn');
+            clearBtn.disabled = true;
+            clearBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            const userAnswerInput = document.getElementById('userAnswer');
+            userAnswerInput.readOnly = true;
+            userAnswerInput.classList.add('bg-gray-100', 'cursor-not-allowed');
+            
+            const answerSection = document.getElementById('answerSection');
+            const actionButtons = document.getElementById('actionButtons');
+            const q = getQuestions()[appState.currentIndex];
+            if (q.subQuestions && q.subQuestions.length > 0) {
+                answerSection.classList.add('hidden');
+                actionButtons.classList.remove('hidden');
+            }
+            
+            const subInputs = document.querySelectorAll('[id^="subAnswer_"]');
+            subInputs.forEach(input => {
+                input.readOnly = true;
+                input.classList.add('bg-gray-100', 'cursor-not-allowed');
+            });
+        }
+
+        // 转义HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML.replace(/\n/g, '<br>');
+        }
+
+        // 显示答案
+        function showAnswer() {
+            const q = getQuestions()[appState.currentIndex];
+            const qId = q.id;
+            
+            // 初始化该题目的点击次数
+            if (!appState.hintClicks[qId]) {
+                appState.hintClicks[qId] = 0;
+            }
+            
+            // 检查是否已达到1次限制
+            if (appState.hintClicks[qId] >= 1) {
+                return;
+            }
+            
+            // 增加点击次数
+            appState.hintClicks[qId]++;
+            saveState();
+            
+            // 更新按钮状态
+            updateHintButtonState();
+            
+            const hintSection = document.getElementById('hintSection');
+            const hintText = document.getElementById('hintText');
+            
+            hintSection.classList.remove('hidden');
+            
+            // 如果有子题目，显示所有子题目的答案
+            if (q.subQuestions && q.subQuestions.length > 0) {
+                let hintHtml = '<div class="space-y-2">';
+                q.subQuestions.forEach((subQ, idx) => {
+                    let answerText = subQ.answer || '';
+                    if (subQ.answer_cn && subQ.answer_cn !== subQ.answer) {
+                        answerText += ' / ' + subQ.answer_cn;
+                    }
+                    hintHtml += `
+                        <div class="bg-amber-50 rounded-lg p-2">
+                            <span class="font-medium text-gray-700">${idx + 1}. ${escapeHtml(subQ.question)}</span>
+                            <div class="mt-1">参考答案：<code class="bg-amber-100 px-2 py-1 rounded text-sm font-mono">${escapeHtml(answerText)}</code></div>
+                        </div>
+                    `;
+                });
+                hintHtml += '</div>';
+                hintText.innerHTML = hintHtml;
+            } else if (q.answer) {
+                hintText.innerHTML = `参考答案：<code class="bg-amber-100 px-2 py-1 rounded text-sm font-mono">${escapeHtml(q.answer)}</code>`;
+            } else {
+                hintText.textContent = '暂无参考答案';
+            }
+            
+            // 保存为已查看（不自动判错）
+            appState.answers[q.id] = document.getElementById('userAnswer').value;
+            saveState();
+        }
+
+        // 清除答案
+        function clearAnswer() {
+            document.getElementById('userAnswer').value = '';
+            document.getElementById('feedbackSection').classList.add('hidden');
+            document.getElementById('hintSection').classList.add('hidden');
+            
+            const q = getQuestions()[appState.currentIndex];
+            delete appState.answers[q.id];
+            delete appState.answers[q.id + '_sub']; // 清除子题目答案
+            appState.answeredQuestions.delete(q.id);
+            delete appState.results[q.id];
+            
+            saveState();
+            renderQuestionNav();
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (appState.currentIndex > 0) {
+                appState.currentIndex--;
+                saveState();
+                renderQuestion();
+                updateHintButtonState();
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (appState.currentIndex < getQuestions().length - 1) {
+                appState.currentIndex++;
+                saveState();
+                renderQuestion();
+                updateHintButtonState();
+            } else {
+                // 完成测验
+                showResults();
+            }
+        }
+
+        // 跳转到指定题目
+        function jumpToQuestion(index) {
+            appState.currentIndex = index;
+            saveState();
+            renderQuestion();
+            updateHintButtonState();
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            document.getElementById('correctCount').textContent = appState.correctCount;
+            document.getElementById('wrongCount').textContent = appState.wrongCount;
+        }
+
+        // 显示结果
+        function showResults() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            const douyinBlock = document.getElementById('douyinBlock');
+            if (douyinBlock) douyinBlock.classList.add('hidden');
+            
+            const total = getQuestions().length;
+            const correct = appState.correctCount;
+            const wrong = appState.wrongCount;
+            const accuracy = Math.round((correct / total) * 100);
+            
+            document.getElementById('finalScore').textContent = correct + '/' + total;
+            document.getElementById('finalCorrect').textContent = correct;
+            document.getElementById('finalWrong').textContent = wrong;
+            document.getElementById('finalAccuracy').textContent = accuracy + '%';
+            
+            // 根据卡片类型设置标题和副标题
+            const quizType = appState.quizType;
+            let resultTitle = '练习完成！';
+            let resultSubtitle = '恭喜您完成了所有题目';
+            
+            if (quizType === 'basic') {
+                resultTitle = '练习完成！';
+                resultSubtitle = '恭喜您完成了所有Python语法默写';
+            } else if (quizType === 'vocabulary') {
+                resultTitle = '恭喜您完成了所有Python单词默写';
+                resultSubtitle = '';
+            } else if (quizType === 'cpp_basic') {
+                resultTitle = '恭喜您完成了所有C++语法默写';
+                resultSubtitle = '';
+            } else if (quizType === 'cpp_top') {
+                resultTitle = '恭喜您完成了所有C++语法默写-上';
+                resultSubtitle = '';
+            } else if (quizType === 'cpp_vocabulary') {
+                resultTitle = '恭喜您完成了所有C++单词默写';
+                resultSubtitle = '';
+            } else if (quizType === 'cpp_competition') {
+                resultTitle = '恭喜您完成了C++竞赛基础框架';
+                resultSubtitle = '';
+            } else if (quizType === 'python_mid') {
+                resultTitle = '恭喜您完成了python语法默写-中';
+                resultSubtitle = '';
+            } else if (quizType === 'python_bottom') {
+                resultTitle = '恭喜您完成了python语法默写-下';
+                resultSubtitle = '';
+            } else if (quizType === 'python_top') {
+                resultTitle = '恭喜您完成了python语法默写-上';
+                resultSubtitle = '';
+            }
+            
+            document.getElementById('resultTitle').textContent = resultTitle;
+            const resultSubtitleEl = document.getElementById('resultSubtitle');
+            if (resultSubtitle) {
+                resultSubtitleEl.textContent = resultSubtitle;
+                resultSubtitleEl.classList.remove('hidden');
+            } else {
+                resultSubtitleEl.classList.add('hidden');
+            }
+            
+            // 学习建议
+            let advice = '';
+            if (quizType === 'basic' || quizType === 'vocabulary' || quizType === 'python_mid' || quizType === 'python_bottom' || quizType === 'python_top') {
+                // Python相关
+                if (accuracy >= 90) {
+                    advice = '太棒了！您对Python基础语法掌握得非常扎实。建议您继续深入学习Python的高级特性，如装饰器、生成器、上下文管理器等，或开始学习Web开发、数据分析等实际应用。';
+                } else if (accuracy >= 70) {
+                    advice = '做得不错！您对大部分Python基础语法都有所了解。建议您重点复习一下出错的题目，加强对薄弱环节的练习。可以尝试编写一些小程序来巩固所学知识。';
+                } else if (accuracy >= 50) {
+                    advice = '还需要继续努力。建议您重新学习Python基础语法，特别关注条件判断、循环、函数定义等核心概念。多动手练习，熟能生巧。';
+                } else {
+                    advice = '建议您从基础开始系统学习Python。建议先掌握基本语法、数据类型、控制流等基础知识，然后逐步深入学习函数、类、模块等高级特性。可以配合在线教程或书籍进行学习。';
+                }
+            } else if (quizType === 'cpp_basic' || quizType === 'cpp_top' || quizType === 'cpp_vocabulary' || quizType === 'cpp_competition') {
+                // C++相关
+                if (accuracy >= 90) {
+                    advice = '太棒了！您对C++基础语法掌握得非常扎实。建议您继续深入学习C++的高级特性，如模板、STL、面向对象编程等，或开始学习数据结构与算法等实际应用。';
+                } else if (accuracy >= 70) {
+                    advice = '做得不错！您对大部分C++基础语法都有所了解。建议您重点复习一下出错的题目，加强对薄弱环节的练习。可以尝试编写一些小程序来巩固所学知识。';
+                } else if (accuracy >= 50) {
+                    advice = '还需要继续努力。建议您重新学习C++基础语法，特别关注条件判断、循环、函数定义等核心概念。多动手练习，熟能生巧。';
+                } else {
+                    advice = '建议您从基础开始系统学习C++。建议先掌握基本语法、数据类型、控制流等基础知识，然后逐步深入学习函数、类等高级特性。可以配合在线教程或书籍进行学习。';
+                }
+            } else {
+                // 默认Python
+                if (accuracy >= 90) {
+                    advice = '太棒了！您对Python基础语法掌握得非常扎实。建议您继续深入学习Python的高级特性，如装饰器、生成器、上下文管理器等，或开始学习Web开发、数据分析等实际应用。';
+                } else if (accuracy >= 70) {
+                    advice = '做得不错！您对大部分Python基础语法都有所了解。建议您重点复习一下出错的题目，加强对薄弱环节的练习。可以尝试编写一些小程序来巩固所学知识。';
+                } else if (accuracy >= 50) {
+                    advice = '还需要继续努力。建议您重新学习Python基础语法，特别关注条件判断、循环、函数定义等核心概念。多动手练习，熟能生巧。';
+                } else {
+                    advice = '建议您从基础开始系统学习Python。建议先掌握基本语法、数据类型、控制流等基础知识，然后逐步深入学习函数、类、模块等高级特性。可以配合在线教程或书籍进行学习。';
+                }
+            }
+            document.getElementById('adviceText').textContent = advice;
+            
+            // 答题详情
+            const detailsContainer = document.getElementById('resultDetails');
+            detailsContainer.innerHTML = '';
+            
+            getQuestions().forEach((q, index) => {
+                const isCorrect = appState.results[q.id];
+                const wasAnswered = appState.answeredQuestions.has(q.id);
+                
+                // 如果有子题目，显示子题目详情
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    const subAnswers = appState.answers[q.id + '_sub'] || {};
+                    
+                    const item = document.createElement('div');
+                    item.className = `p-3 rounded-lg ${isCorrect ? 'bg-green-50' : 'bg-red-50'}`;
+                    
+                    let subHtml = `
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium ${
+                                isCorrect ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+                            }">
+                                ${isCorrect ? '✓' : '✗'}
+                            </span>
+                            <span class="flex-1 text-sm text-gray-700">${q.id}. ${q.question}</span>
+                            <span class="text-xs ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                                ${wasAnswered ? (isCorrect ? '正确' : '错误') : '未作答'}
+                            </span>
+                        </div>
+                    `;
+                    
+                    q.subQuestions.forEach((subQ, idx) => {
+                        const userSubAnswer = subAnswers[idx] || '';
+                        const normalizedUser = normalizeAnswer(userSubAnswer);
+                        let isSubCorrect = false;
+                        const subAnsList = [];
+                        if (subQ.answer) subAnsList.push(subQ.answer);
+                        if (subQ.answer_cn) subAnsList.push(subQ.answer_cn);
+                        
+                        for (const ans of subAnsList) {
+                            if (ans && normalizedUser === normalizeAnswer(ans)) {
+                                isSubCorrect = true;
+                                break;
+                            }
+                        }
+                        
+                        subHtml += `
+                            <div class="ml-9 flex items-center gap-2 text-sm ${isSubCorrect ? 'text-green-600' : 'text-red-600'}">
+                                <span>${idx + 1}) ${subQ.question}: ${userSubAnswer || '(未作答)'} ${isSubCorrect ? '✓' : '✗'}</span>
+                            </div>
+                        `;
+                    });
+                    
+                    item.innerHTML = subHtml;
+                    detailsContainer.appendChild(item);
+                } else {
+                    // 普通题目
+                    const item = document.createElement('div');
+                    item.className = `flex items-center gap-3 p-3 rounded-lg ${isCorrect ? 'bg-green-50' : 'bg-red-50'}`;
+                    item.innerHTML = `
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium ${
+                            isCorrect ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+                        }">
+                            ${isCorrect ? '✓' : '✗'}
+                        </span>
+                        <span class="flex-1 text-sm text-gray-700">${q.id}. ${q.question}</span>
+                        <span class="text-xs ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                            ${wasAnswered ? (isCorrect ? '正确' : '错误') : '未作答'}
+                        </span>
+                    `;
+                    detailsContainer.appendChild(item);
+                }
+            });
+        }
+
+        // 重新练习
+        async function reviewAnswers() {
+            const confirmed = await showCustomConfirm('关闭页面后内容将全部消失，是否确认关闭？');
+            if (!confirmed) {
+                return;
+            }
+            
+            // 重置状态（保留用户名）
+            appState.currentIndex = 0;
+            appState.answers = {};
+            appState.results = {};
+            appState.correctCount = 0;
+            appState.wrongCount = 0;
+            appState.answeredQuestions = new Set();
+            
+            // 清除localStorage
+            localStorage.removeItem('pythonQuiz_currentIndex');
+            localStorage.removeItem('pythonQuiz_answers');
+            localStorage.removeItem('pythonQuiz_results');
+            localStorage.removeItem('pythonQuiz_correctCount');
+            localStorage.removeItem('pythonQuiz_wrongCount');
+            
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            
+            renderQuestion();
+            updateStats();
+        }
+
+        // 恢复初始状态
+        function resetQuiz() {
+            if (confirm('确定要恢复初始状态吗？这将清空所有答题进度和数据。')) {
+                // 重置状态（保留用户名）
+                appState.currentIndex = 0;
+                appState.answers = {};
+                appState.results = {};
+                appState.correctCount = 0;
+                appState.wrongCount = 0;
+                appState.answeredQuestions = new Set();
+                appState.hintClicks = {};
+                appState.submitted = false;
+                
+                // 清除localStorage
+                localStorage.removeItem('pythonQuiz_currentIndex');
+                localStorage.removeItem('pythonQuiz_answers');
+                localStorage.removeItem('pythonQuiz_results');
+                localStorage.removeItem('pythonQuiz_correctCount');
+                localStorage.removeItem('pythonQuiz_wrongCount');
+                localStorage.removeItem('pythonQuiz_hintClicks');
+                localStorage.removeItem('pythonQuiz_submitted');
+                
+                // 重新渲染界面
+                renderQuestion();
+                updateStats();
+                updateSubmitButtonState();
+                updateHintButtonState();
+                
+                // 显示成功提示
+                alert('已成功恢复初始状态！');
+            }
+        }
+
+        // 导出成绩
+        function exportResults() {
+            const total = getQuestions().length;
+            const correct = appState.correctCount;
+            const wrong = appState.wrongCount;
+            const accuracy = Math.round((correct / total) * 100);
+            
+            const quizTitle = appState.quizType === 'vocabulary' ? 'Python语法单词默写' :
+                              appState.quizType === 'cpp_basic' ? 'C++语法默写' :
+                              appState.quizType === 'cpp_top' ? 'C++语法默写-上' :
+                              appState.quizType === 'cpp_vocabulary' ? 'C++单词默写' :
+                              appState.quizType === 'cpp_competition' ? 'C++竞赛基础框架' :
+                              appState.quizType === 'python_mid' ? 'python语法默写-中' :
+                              appState.quizType === 'python_bottom' ? 'python语法默写-下' :
+                              appState.quizType === 'python_top' ? 'python语法默写-上' :
+                              appState.quizType === 'scratch' ? 'Scratch代码块学习' : 'Python基础语法默写';
+            const exportTime = new Date().toLocaleString('zh-CN');
+            
+            let content = `═══════════════════════════════════════\n`;
+            content += `        ${quizTitle}练习成绩单\n`;
+            content += `═══════════════════════════════════════\n\n`;
+            
+            // 学生基本信息
+            content += `【学生信息】\n`;
+            content += `─────────────────────────────────────\n`;
+            content += `姓名: ${appState.userName || '未填写'}\n`;
+            content += `学号: ${appState.userId || '未填写'}\n`;
+            content += `班级: ${appState.userClass || '未填写'}\n`;
+            content += `─────────────────────────────────────\n\n`;
+            
+            // 答题统计
+            content += `【答题统计】\n`;
+            content += `─────────────────────────────────────\n`;
+            content += `默写类型: ${quizTitle}\n`;
+            content += `总题数: ${total}\n`;
+            content += `正确数: ${correct}\n`;
+            content += `错误数: ${wrong}\n`;
+            content += `正确率: ${accuracy}%\n`;
+            content += `答题时间: ${exportTime}\n`;
+            content += `─────────────────────────────────────\n\n`;
+            
+            // 答题详情
+            content += `【答题详情】\n`;
+            content += `─────────────────────────────────────\n`;
+            
+            // 统计错题
+            const wrongQuestions = [];
+            getQuestions().forEach(q => {
+                const isCorrect = appState.results[q.id];
+                if (!isCorrect) {
+                    wrongQuestions.push(q);
+                }
+            });
+            
+            // 显示所有题目答题情况
+            getQuestions().forEach(q => {
+                const isCorrect = appState.results[q.id];
+                
+                // 如果有子题目，显示子题目答题情况
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    const subAnswers = appState.answers[q.id + '_sub'] || {};
+                    content += `${q.id}. [${isCorrect ? '✓正确' : '✗错误'}] ${q.question}\n`;
+                    
+                    q.subQuestions.forEach((subQ, idx) => {
+                        const userSubAnswer = subAnswers[idx] || '(未作答)';
+                        const normalizedUser = normalizeAnswer(userSubAnswer);
+                        let isSubCorrect = false;
+                        const subAnsList = [];
+                        if (subQ.answer) subAnsList.push(subQ.answer);
+                        if (subQ.answer_cn) subAnsList.push(subQ.answer_cn);
+                        
+                        for (const ans of subAnsList) {
+                            if (ans && normalizedUser === normalizeAnswer(ans)) {
+                                isSubCorrect = true;
+                                break;
+                            }
+                        }
+                        
+                        content += `   ${idx + 1}) ${subQ.question}: ${userSubAnswer} [${isSubCorrect ? '✓' : '✗'}]\n`;
+                    });
+                    
+                    if (!isCorrect) {
+                        content += `   正确答案:\n`;
+                        q.subQuestions.forEach((subQ, idx) => {
+                            content += `   ${idx + 1}) ${subQ.question}: ${subQ.answer}\n`;
+                        });
+                    }
+                } else {
+                    // 普通题目
+                    const userAnswer = appState.answers[q.id] || '(未作答)';
+                    content += `${q.id}. [${isCorrect ? '✓正确' : '✗错误'}] ${q.question}\n`;
+                    content += `   你的答案: ${userAnswer}\n`;
+                    
+                    if (!isCorrect) {
+                        const allPossibleAnswers = [];
+                        if (q.answer) allPossibleAnswers.push(q.answer);
+                        if (q.answer_cn) allPossibleAnswers.push(q.answer_cn);
+                        if (q.answers && Array.isArray(q.answers)) {
+                            allPossibleAnswers.push(...q.answers);
+                        }
+                        if (allPossibleAnswers.length > 0) {
+                            content += `   正确答案: ${allPossibleAnswers[0]}\n`;
+                        }
+                    }
+                }
+                content += `\n`;
+            });
+            
+            // 错题总结
+            if (wrongQuestions.length > 0) {
+                content += `─────────────────────────────────────\n`;
+                content += `【错题汇总】共${wrongQuestions.length}题\n`;
+                content += `─────────────────────────────────────\n`;
+                wrongQuestions.forEach((q, index) => {
+                    content += `${index + 1}. ${q.question}\n`;
+                });
+            }
+            
+            content += `\n═══════════════════════════════════════\n`;
+            content += `来源: Python默写练习小程序\n`;
+            content += `导出时间: ${exportTime}\n`;
+            content += `═══════════════════════════════════════\n`;
+            
+            // 创建并下载文件
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const fileName = `${appState.userName || '学生'}_${quizTitle}_成绩单_${new Date().toISOString().slice(0,10)}.txt`;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 导出成绩为图片
+        async function exportResultsAsImage() {
+            const total = getQuestions().length;
+            const correct = appState.correctCount;
+            const wrong = appState.wrongCount;
+            const accuracy = Math.round((correct / total) * 100);
+            
+            const quizTitle = appState.quizType === 'vocabulary' ? 'Python语法单词默写' :
+                              appState.quizType === 'cpp_basic' ? 'C++语法默写' :
+                              appState.quizType === 'cpp_top' ? 'C++语法默写-上' :
+                              appState.quizType === 'cpp_vocabulary' ? 'C++单词默写' :
+                              appState.quizType === 'cpp_competition' ? 'C++竞赛基础框架' :
+                              appState.quizType === 'python_mid' ? 'python语法默写-中' :
+                              appState.quizType === 'python_bottom' ? 'python语法默写-下' :
+                              appState.quizType === 'python_top' ? 'python语法默写-上' :
+                              appState.quizType === 'scratch' ? 'Scratch代码块学习' : 'Python基础语法默写';
+            const exportTime = new Date().toLocaleString('zh-CN');
+            
+            // 收集错题
+            const wrongQuestions = [];
+            getQuestions().forEach(q => {
+                const isCorrect = appState.results[q.id];
+                if (!isCorrect) {
+                    wrongQuestions.push(q);
+                }
+            });
+            
+            // 创建成绩单HTML元素
+            const scoreCard = document.createElement('div');
+            scoreCard.className = 'score-card-clone';
+            scoreCard.style.cssText = `
+                width: 800px;
+                min-height: 600px;
+                padding: 40px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                font-family: 'Microsoft YaHei', sans-serif;
+                color: #333;
+                box-sizing: border-box;
+                overflow: visible;
+            `;
+            
+            // 构建HTML内容
+            let html = `
+                <div style="background: white; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                    <!-- 标题 -->
+                    <div style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 3px solid #667eea;">
+                        <h1 style="font-size: 32px; font-weight: bold; color: #667eea; margin: 0;">${quizTitle} 成绩单</h1>
+                    </div>
+                    
+                    <!-- 学生信息 -->
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h3 style="font-size: 18px; font-weight: bold; color: #333; margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid #dee2e6;">📋 学生信息</h3>
+                        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 14px; color: #6c757d;">姓名</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #333;">${appState.userName || '未填写'}</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 14px; color: #6c757d;">学号</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #333;">${appState.userId || '未填写'}</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 14px; color: #6c757d;">班级</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #333;">${appState.userClass || '未填写'}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 答题统计 -->
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 25px; margin-bottom: 25px; color: white;">
+                        <h3 style="font-size: 18px; font-weight: bold; margin: 0 0 20px 0;">📊 答题统计</h3>
+                        <div style="display: flex; justify-content: space-around; text-align: center;">
+                            <div>
+                                <div style="font-size: 14px; opacity: 0.9;">默写类型</div>
+                                <div style="font-size: 18px; font-weight: bold;">${quizTitle}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; opacity: 0.9;">总题数</div>
+                                <div style="font-size: 28px; font-weight: bold;">${total}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; opacity: 0.9;">正确数</div>
+                                <div style="font-size: 28px; font-weight: bold; color: #90EE90;">${correct}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; opacity: 0.9;">错误数</div>
+                                <div style="font-size: 28px; font-weight: bold; color: #FFB6C1;">${wrong}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 14px; opacity: 0.9;">正确率</div>
+                                <div style="font-size: 28px; font-weight: bold;">${accuracy}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 答题详情 -->
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h3 style="font-size: 18px; font-weight: bold; color: #333; margin: 0 0 15px 0; padding-bottom: 10px; border-bottom: 1px solid #dee2e6;">📝 答题详情</h3>
+            `;
+            
+            // 添加每道题的答题情况
+            getQuestions().forEach(q => {
+                const isCorrect = appState.results[q.id];
+                const bgColor = isCorrect ? '#d4edda' : '#f8d7da';
+                const borderColor = isCorrect ? '#28a745' : '#dc3545';
+                
+                // 如果有子题目，显示子题目答题情况
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    const subAnswers = appState.answers[q.id + '_sub'] || {};
+                    
+                    html += `
+                        <div style="background: ${bgColor}; border-left: 4px solid ${borderColor}; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="font-weight: bold; color: #333;">${q.id}. ${q.question}</div>
+                                <div style="font-weight: bold; color: ${borderColor}; white-space: nowrap;">${isCorrect ? '✓ 正确' : '✗ 错误'}</div>
+                            </div>
+                    `;
+                    
+                    q.subQuestions.forEach((subQ, idx) => {
+                        const userSubAnswer = subAnswers[idx] || '(未作答)';
+                        const normalizedUser = normalizeAnswer(userSubAnswer);
+                        let isSubCorrect = false;
+                        const subAnsList = [];
+                        if (subQ.answer) subAnsList.push(subQ.answer);
+                        if (subQ.answer_cn) subAnsList.push(subQ.answer_cn);
+                        
+                        for (const ans of subAnsList) {
+                            if (ans && normalizedUser === normalizeAnswer(ans)) {
+                                isSubCorrect = true;
+                                break;
+                            }
+                        }
+                        
+                        const subBgColor = isSubCorrect ? '#c3e6cb' : '#f5c6cb';
+                        html += `
+                            <div style="background: ${subBgColor}; border-radius: 6px; padding: 8px; margin-top: 8px;">
+                                <div style="font-size: 14px; color: #333;">${idx + 1}) ${subQ.question}</div>
+                                <div style="font-size: 14px; color: #666; margin-top: 3px;">你的答案: ${userSubAnswer} ${isSubCorrect ? '✓' : '✗'}</div>
+                                ${!isSubCorrect ? `<div style="font-size: 14px; color: #dc3545; margin-top: 3px;">正确答案: ${subQ.answer}</div>` : ''}
+                            </div>
+                        `;
+                    });
+                    
+                    html += `</div>`;
+                } else {
+                    // 普通题目
+                    const userAnswer = appState.answers[q.id] || '(未作答)';
+                    html += `
+                        <div style="background: ${bgColor}; border-left: 4px solid ${borderColor}; border-radius: 8px; padding: 12px; margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div style="font-weight: bold; color: #333;">${q.id}. ${q.question}</div>
+                                <div style="font-weight: bold; color: ${borderColor}; white-space: nowrap;">${isCorrect ? '✓ 正确' : '✗ 错误'}</div>
+                            </div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">你的答案: ${userAnswer}</div>
+                            ${!isCorrect ? `<div style="font-size: 14px; color: #dc3545; margin-top: 3px;">正确答案: ${q.answer || q.answer_cn || ''}</div>` : ''}
+                        </div>
+                    `;
+                }
+            });
+            
+            html += `</div>`;
+            
+            // 错题汇总
+            if (wrongQuestions.length > 0) {
+                html += `
+                    <div style="background: #fff3cd; border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h3 style="font-size: 18px; font-weight: bold; color: #856404; margin: 0 0 15px 0;">❌ 错题汇总 (共${wrongQuestions.length}题)</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                `;
+                wrongQuestions.forEach((q, index) => {
+                    html += `<span style="background: #ffc107; color: #333; padding: 5px 12px; border-radius: 20px; font-size: 14px;">${index + 1}. ${q.question}</span>`;
+                });
+                html += `</div></div>`;
+            }
+            
+            // 底部信息
+            html += `
+                <div style="text-align: center; padding-top: 20px; border-top: 2px solid #dee2e6; color: #6c757d; font-size: 14px;">
+                    <div style="margin-bottom: 5px;">📅 答题时间: ${exportTime}</div>
+                    <div>💻 来源: Python默写练习小程序</div>
+                </div>
+                </div>
+            `;
+            
+            scoreCard.innerHTML = html;
+            document.body.appendChild(scoreCard);
+            
+            try {
+                // 使用html2canvas生成图片
+                const canvas = await html2canvas(scoreCard, {
+                    scale: 2,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    width: scoreCard.offsetWidth,
+                    height: scoreCard.scrollHeight,
+                    windowWidth: scoreCard.scrollWidth,
+                    windowHeight: scoreCard.scrollHeight
+                });
+                
+                // 下载图片
+                const link = document.createElement('a');
+                const fileName = `${appState.userName || '学生'}_${quizTitle}_成绩单_${new Date().toISOString().slice(0,10)}.png`;
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (error) {
+                console.error('导出图片失败:', error);
+                alert('导出图片失败，请重试');
+            } finally {
+                document.body.removeChild(scoreCard);
+            }
+        }
+
+        // 云端提交配置
+        const SUPABASE_URL = 'https://hzlndjnliogtmdboktzr.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_C7t4bK4ISD6ue73TCpfz1w_tdh2iFKu';
+
+        // 提交成绩到云端
+        async function submitToCloud() {
+            if (appState.submitted) {
+                alert('成绩已提交，无法重复提交');
+                return;
+            }
+
+            if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+                alert('教师端暂未配置云端数据库，请使用"导出TXT"或"导出图片"保存成绩后发给教师。');
+                return;
+            }
+
+            const btn = document.getElementById('submitToCloudBtn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 提交中...';
+
+            const total = getQuestions().length;
+            const correct = appState.correctCount;
+            const accuracy = Math.round((correct / total) * 100);
+            
+            // 将quizType转换为标准的中文类型名称
+            let quizTypeName = 'python语法默写';
+            if (appState.quizType === 'vocabulary') {
+                quizTypeName = 'python单词默写';
+            } else if (appState.quizType === 'turtle') {
+                quizTypeName = 'python turtle单词';
+            } else if (appState.quizType === 'cpp_basic') {
+                quizTypeName = 'C++语法默写';
+            } else if (appState.quizType === 'cpp_vocabulary') {
+                quizTypeName = 'C++单词默写';
+            } else if (appState.quizType === 'cpp_competition') {
+                quizTypeName = 'C++竞赛基础框架';
+            } else if (appState.quizType === 'python_mid') {
+                quizTypeName = 'python语法默写-中';
+            } else if (appState.quizType === 'python_bottom') {
+                quizTypeName = 'python语法默写-下';
+            } else if (appState.quizType === 'python_top') {
+                quizTypeName = 'python语法默写-上';
+            }
+            
+            // 构建提交数据
+            const details = getQuestions().map(q => {
+                // 如果有子题目，返回子题目详情
+                if (q.subQuestions && q.subQuestions.length > 0) {
+                    const subAnswers = appState.answers[q.id + '_sub'] || {};
+                    const subDetails = q.subQuestions.map((subQ, idx) => {
+                        const userSubAnswer = subAnswers[idx] || '';
+                        const normalizedUser = normalizeAnswer(userSubAnswer);
+                        let isSubCorrect = false;
+                        const subAnsList = [];
+                        if (subQ.answer) subAnsList.push(subQ.answer);
+                        if (subQ.answer_cn) subAnsList.push(subQ.answer_cn);
+                        
+                        for (const ans of subAnsList) {
+                            if (ans && normalizedUser === normalizeAnswer(ans)) {
+                                isSubCorrect = true;
+                                break;
+                            }
+                        }
+                        
+                        return {
+                            subIndex: idx + 1,
+                            question: subQ.question,
+                            userAnswer: userSubAnswer,
+                            correctAnswer: subQ.answer || '',
+                            isCorrect: isSubCorrect
+                        };
+                    });
+                    
+                    return {
+                        questionId: q.id,
+                        question: q.question,
+                        hasSubQuestions: true,
+                        subQuestions: subDetails,
+                        isCorrect: appState.results[q.id] || false
+                    };
+                } else {
+                    // 普通题目
+                    return {
+                        questionId: q.id,
+                        question: q.question,
+                        hasSubQuestions: false,
+                        userAnswer: appState.answers[q.id] || '',
+                        correctAnswer: q.answer || q.answer_cn || '',
+                        isCorrect: appState.results[q.id] || false
+                    };
+                }
+            });
+            
+            const submissionData = {
+                name: appState.userName || '匿名学生',
+                student_id: appState.userId || '',
+                class_name: appState.userClass || '',
+                quiz_type: quizTypeName,
+                total: total,
+                correct: correct,
+                accuracy: accuracy,
+                details: JSON.stringify(details),
+                created_at: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPABASE_KEY,
+                        'Authorization': `Bearer ${SUPABASE_KEY}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify(submissionData)
+                });
+
+                if (response.ok) {
+                    appState.submitted = true;
+                    saveState();
+                    const btn = document.getElementById('submitToCloudBtn');
+                    btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 已提交';
+                    alert('成绩提交成功！教师可以查看您的成绩了。');
+                } else {
+                    const errorText = await response.text();
+                    console.error('提交失败:', response.status, errorText);
+                    throw new Error('提交失败: ' + response.status);
+                }
+            } catch (error) {
+                console.error('提交失败:', error);
+                const btn = document.getElementById('submitToCloudBtn');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg> 提交成绩';
+                alert('提交失败，请检查网络后重试，或使用"导出TXT"保存成绩发给教师。');
+            }
+        }
+
+        // 初始化
+        init();
+    </script>
+</body>
+</html>
